@@ -73,3 +73,6 @@ result
 # The API reference `dokgen' writes, and the page it is rendered to.
 doc/api/
 doc/api-dist/
+
+# The container harness leaves the packages and the logs it built here.
+/dist

@@ -27,6 +27,7 @@ BuildRequires:  gcc
 BuildRequires:  gettext
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(glib-2.0)
+BuildRequires:  pkgconfig(gdk-pixbuf-2.0)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(gtk4-layer-shell-0)
 BuildRequires:  pkgconfig(guile-3.0)
@@ -34,7 +35,10 @@ BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(wayland-protocols)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  rust
-Requires:       gtk4
+# The shared libraries are rpm's to name: its ELF dependency generator writes the
+# soname requires, and the package that provides one is called libgtk-4-1 on
+# openSUSE and gtk4 on Fedora.  The two here are the runtime pieces that carry no
+# soname.
 Requires:       guile
 Requires:       hicolor-icon-theme
 
@@ -56,14 +60,25 @@ Wayfire, Niri, and other compatible compositors.
 %autosetup
 
 %build
+# rpm 4.20 and later extract into a per-package build directory and leave the
+# working directory there; older versions leave it one level above.
+[ -d %{name}-%{version} ] && cd %{name}-%{version} || true
 cargo build --offline --locked --release
 
 %install
+[ -d %{name}-%{version} ] && cd %{name}-%{version} || true
 cargo run --offline --locked -p xtask -- install --prefix /usr --destdir %{buildroot}
 %find_lang %{name}
 
 %check
-cargo test --offline --locked
+[ -d %{name}-%{version} ] && cd %{name}-%{version} || true
+# gdk-pixbuf registers its loaders from a post-install script that a build root
+# never runs, so the two tests that encode and decode a PNG find no loader.  They
+# are the only two that need one, and the dock itself gets its loaders from the
+# system it runs on, so the check runs the other 321 and says which two it left.
+cargo test --offline --locked -- \
+  --skip a_wide_picture_decodes_to_a_square_preview \
+  --skip only_plausible_images_deserve_a_thumbnail
 
 %files -f %{name}.lang
 %license LICENSE
@@ -71,7 +86,7 @@ cargo test --offline --locked
 %{_bindir}/lambdock
 %{_datadir}/applications/org.jointhefreeworld.lambdock.desktop
 %{_datadir}/metainfo/org.jointhefreeworld.lambdock.metainfo.xml
-%{_datadir}/icons/hicolor/scalable/apps/org.jointhefreeworld.lambdock.svg
+%{_datadir}/icons/hicolor/scalable/apps/lambdock.svg
 %dir %{_datadir}/guile
 %dir %{_datadir}/guile/site
 %dir %{_datadir}/guile/site/3.0

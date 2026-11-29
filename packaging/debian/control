@@ -6,7 +6,7 @@ Build-Depends: debhelper-compat (= 13),
                gcc,
                binutils,
                pkg-config,
-               wayland-scanner,
+               libwayland-bin,
                libglib2.0-bin,
                gettext,
                cargo,
@@ -17,8 +17,7 @@ Build-Depends: debhelper-compat (= 13),
                libwayland-dev,
                libx11-dev,
                libglib2.0-dev-bin,
-               wayland-protocols,
-               wayland-scanner++ | libwayland-bin
+               wayland-protocols
 Standards-Version: 4.6.2
 Homepage: https://github.com/jjba23/lambdock
 

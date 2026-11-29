@@ -154,6 +154,72 @@ container.
 
 ~cd rust && cargo test --offline --locked~ runs the same suite outside the shell.
 
+*** Packaging, and building it everywhere
+:PROPERTIES:
+:CUSTOM_ID: packaging
+:END:
+
+~packaging/~ carries the same tree four times over: a debhelper source package,
+an ~xbps-src~ template, a ~PKGBUILD~ and an RPM spec, beside ~guix.scm~,
+~package.nix~ and the Flatpak manifest.  Every one of them runs
+~cargo xtask install~, so a package, a build from source and a store build put
+the binary, the desktop entry, the AppStream data, the icon, the Scheme modules
+and the compiled catalogues in the same places.
+
+#+begin_src sh
+maak deb-build     # the .deb, through packaging/debian
+maak arch-build    # the Arch package, through packaging/arch/PKGBUILD
+maak rpm-build     # the RPM, through packaging/opensuse
+# Void: copy packaging/voidlinux/template to void-packages/srcpkgs/lambdock/
+#       and run ./xbps-src pkg lambdock
+#+end_src
+
+~scripts/distro-build.sh~ runs those recipes in their own distributions, in
+containers, so a package name only one family uses, a build directory rpm moved,
+or a library a recipe never actually pulled in fails on a laptop instead of on a
+user's machine:
+
+#+begin_src sh
+scripts/distro-build.sh --list               # debian ubuntu fedora opensuse arch void
+scripts/distro-build.sh                      # all six, one after another
+scripts/distro-build.sh --distro arch --distro debian
+#+end_src
+
+It needs ~podman~ or ~docker~ and nothing else: the toolchain, the build inputs
+and the runtime libraries are installed inside the image.  A run copies the
+working tree in -- not the tag -- so what is tested is what is about to be
+committed, and then:
+
+| Distribution     | What the run does                                                          |
+|------------------+----------------------------------------------------------------------------|
+| Debian, Ubuntu   | ~dpkg-buildpackage~, then the .deb installed with ~--no-install-recommends~ |
+| Fedora, openSUSE | ~rpmbuild -bb~, then the RPM installed by the distribution's own tool      |
+| Arch             | ~makepkg~ as an unprivileged user, then ~pacman -U~                        |
+| Void             | ~./xbps-src pkg~ in a void-packages checkout, then ~xbps-install~          |
+
+The last step is the same everywhere, and it asks a package's questions rather
+than a dock's: the loader resolves everything the binary links, the file list
+carries the desktop entry, the metainfo, the icon and the Scheme modules, a
+compiled catalogue exists under ~share/locale~, and the modules load through the
+installed Guile.  A dock needs a session to be looked at, so what a package can
+prove headlessly is what is proven here.
+
+The cargo registry and the toolchain are cached in
+~${XDG_CACHE_HOME:-~/.cache}/distro-build~ (set ~DISTRO_BUILD_CACHE~ to move
+it), and a run keeps its script, its log and its artifacts under
+~dist/containers/<distro>/~.
+
+Three limits are worth knowing:
+
+- Void's ~xbps-src~ build uses the release archive the template names, so it
+  verifies the recipe and the package; uncommitted changes are what the other
+  five jobs build.
+- The Arch job hands ~makepkg~ a tarball made from the working tree, which is
+  not the archive a pinned checksum names, so it passes ~--skipinteg~.
+- Some container images ship a ~guile~ that does not start at all.  The run asks
+  the interpreter first and reports the module check as skipped rather than
+  passing it.
+
 *** Translations
 :PROPERTIES:
 :CUSTOM_ID: developing-translations

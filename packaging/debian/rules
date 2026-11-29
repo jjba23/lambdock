@@ -7,8 +7,18 @@
 %:
 	dh $@
 
+# The crate asks for rustc 1.92 (the vendored GTK stack needs it), which is
+# newer than the rustc in Debian 13: build this package with a newer toolchain,
+# from backports or installed beside the distribution's own.
 # cargo builds the crate; `cargo xtask' installs the binary with the data files,
 # the Scheme modules and the compiled catalogues, which cargo has no target for.
+# dh_clean deletes `*.orig' files across the tree, which is how it clears up
+# patch-conflict leftovers -- and the vendored crates ship `Cargo.toml.orig',
+# which cargo's checksum files name.  Excluding the vendor tree keeps them, so
+# the build after a clean still finds every crate it was vendored with.
+override_dh_clean:
+	dh_clean -X 'rust/vendor/*'
+
 override_dh_auto_build:
 	cargo build --offline --locked --release
 
