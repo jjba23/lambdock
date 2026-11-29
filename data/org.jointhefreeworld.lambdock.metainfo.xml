@@ -78,6 +78,11 @@
   </screenshots>
 
   <releases>
+    <release version="2.3.5" date="2026-11-29">
+      <description>
+        <p>Pin release: the collection moves to its v2.0.2 revision, which carries <code>guile-dokgen</code> 0.23.2.</p>
+      </description>
+    </release>
     <release version="2.3.4" date="2026-11-29">
       <description>
         <p>Packaging only: every recipe builds the same tree with <code>cargo xtask install</code>, Void builds it with <code>xbps-src</code>, Debian installs it without recommendations, and a container run checks the installed files on each distribution.</p>

@@ -1,3 +1,11 @@
+lambdock (2.3.5-1) unstable; urgency=medium
+
+  * Pin the jointhefreeworld channel at its v2.0.2 revision, which
+    carries guile-dokgen 0.23.2 and the rest of the collection at
+    the same commit.
+
+ -- Josep Bigorra <jjbigorra@gmail.com>  Sun, 29 Nov 2026 21:25:00 +0100
+
 lambdock (2.3.4-1) unstable; urgency=medium
 
   * New upstream release: the packaging is checked on the distributions it

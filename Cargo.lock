@@ -394,7 +394,7 @@ dependencies = [
 
 [[package]]
 name = "lambdock"
-version = "2.3.4"
+version = "2.3.5"
 dependencies = [
  "gtk4",
 ]

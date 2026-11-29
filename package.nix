@@ -31,7 +31,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lambdock";
-  version = "2.3.4";
+  version = "2.3.5";
 
   strictDeps = true;
   __structuredAttrs = true;

@@ -11,6 +11,15 @@ This project adheres loosely to [[https://semver.org/spec/v2.0.0.html][Semantic 
 
 *[Released]*
 
+** v2.3.5 (2026-11-29)
+
+A pin release: the channel moves to its v2.0.2 revision, which carries
+guile-dokgen 0.23.2 and the rest of the collection at the same commit.
+
+*** Changed
+
+- The pinned Guix channel is jointhefreeworld v2.0.2.
+
 ** v2.3.4 (2026-11-29)
 
 - *The packaging is checked on the distributions it names.*

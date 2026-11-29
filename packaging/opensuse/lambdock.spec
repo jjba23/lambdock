@@ -16,7 +16,7 @@
 #
 
 Name:           lambdock
-Version:        2.3.4
+Version:        2.3.5
 Release:        0
 Summary:        Wayland desktop dock customizable with GNU Guile Scheme
 License:        MIT
@@ -93,7 +93,8 @@ cargo test --offline --locked -- \
 %{_datadir}/guile/site/3.0/lambdock
 
 %changelog
-* Sun Nov 29 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.4
+* Sun Nov 29 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.5
+- Pin the jointhefreeworld channel at its v2.0.2 revision
 - New upstream release: the packaging is checked on the distributions it names
 - The spec names no libraries (rpm's ELF generator writes the soname requires),
   finds its source directory on rpm 4.20 and later, and lists the icon the
