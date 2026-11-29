@@ -11,6 +11,36 @@ This project adheres loosely to [[https://semver.org/spec/v2.0.0.html][Semantic 
 
 *[Released]*
 
+** v2.3.4 (2026-11-29)
+
+- *The packaging is checked on the distributions it names.*
+  =scripts/distro-build.sh= runs each recipe in its own container -- Debian,
+  Ubuntu, Fedora, openSUSE, Arch and Void -- installs the package the way that
+  distribution installs one, and checks what a headless machine can: the
+  loader resolves everything the binary links, the desktop entry, the
+  AppStream data, the icon and the Scheme modules are where a desktop looks
+  for them, a compiled catalogue exists, and the modules load through the
+  installed Guile.
+- *Void builds it with xbps-src.*  The Void run no longer replays the
+  template: it puts =packaging/voidlinux/template= into a void-packages
+  checkout, runs =./xbps-src pkg=, and installs the result with
+  =xbps-install=, which is the build a Void user gets.
+- *Debian installs it without recommendations.*  The .deb is installed with
+  =--no-install-recommends= before it is asked anything, so a missing
+  =Depends= shows up as a binary that cannot start, and =lintian --fail-on
+  error= has to be quiet.
+- *The RPM spec names no libraries, and finds its source on rpm 4.20.*  The
+  package that provides =libgtk-4.so.1= is =gtk4= on Fedora and =libgtk-4-1=
+  on openSUSE, so the spec lets rpm's ELF generator write the soname requires;
+  =%build=, =%check= and =%install= cope with rpm 4.20's per-package build
+  directory; and =%files= names the icon the installer actually writes,
+  =lambdock.svg=.
+- *The Debian build file names a package that exists.*  =wayland-scanner= is a
+  binary, not a package: =libwayland-bin= is what ships it, and the
+  alternative on the =Build-Depends= line named a package that does not exist
+  either.
+
+
 ** v2.3.3 (2026-11-26)
 
 - *The pinned Guix channel carries =guile-dokgen= 0.12.0.*  =channels.scm= names

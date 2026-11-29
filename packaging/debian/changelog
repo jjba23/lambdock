@@ -1,3 +1,17 @@
+lambdock (2.3.4-1) unstable; urgency=medium
+
+  * New upstream release: the packaging is checked on the distributions it
+    names, and the recipes now say what their builds turned up.
+  * scripts/distro-build.sh runs each recipe in its own container -- Debian,
+    Ubuntu, Fedora, openSUSE, Arch and Void -- installs the result the way that
+    distribution installs one, and checks the installed tree.
+  * Void builds with xbps-src, Debian installs with --no-install-recommends,
+    and the RPM spec lets rpm name the libraries.
+  * The Debian build depends on libwayland-bin, which is the package that ships
+    wayland-scanner.
+
+ -- Josep Bigorra <jjbigorra@gmail.com>  Sun, 29 Nov 2026 17:00:00 +0100
+
 lambdock (2.3.3-1) unstable; urgency=medium
 
   * New upstream release: the pinned Guix channel carries guile-dokgen 0.12.0,
