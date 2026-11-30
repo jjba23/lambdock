@@ -16,7 +16,7 @@
 #
 
 Name:           lambdock
-Version:        2.3.5
+Version:        2.3.6
 Release:        0
 Summary:        Wayland desktop dock customizable with GNU Guile Scheme
 License:        MIT
@@ -93,6 +93,8 @@ cargo test --offline --locked -- \
 %{_datadir}/guile/site/3.0/lambdock
 
 %changelog
+* Mon Nov 30 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.6
+- The badges are the crystal-glass set of ggg 2.4.0
 * Sun Nov 29 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.5
 - Pin the jointhefreeworld channel at its v2.0.2 revision
 - New upstream release: the packaging is checked on the distributions it names
