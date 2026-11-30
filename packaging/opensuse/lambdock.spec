@@ -16,7 +16,7 @@
 #
 
 Name:           lambdock
-Version:        2.3.7
+Version:        2.3.8
 Release:        0
 Summary:        Wayland desktop dock customizable with GNU Guile Scheme
 License:        MIT
@@ -93,6 +93,8 @@ cargo test --offline --locked -- \
 %{_datadir}/guile/site/3.0/lambdock
 
 %changelog
+* Mon Nov 30 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.8
+- The release logic is one ritual, the same in every project: `maak release' writes the copies, the notes, the commit, the tag, the push and the release on the forge.
 * Mon Nov 30 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.7
 - Continuous integration: every pull request now runs the suite on Byggsteg
 
