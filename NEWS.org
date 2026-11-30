@@ -11,6 +11,12 @@ This project adheres loosely to [[https://semver.org/spec/v2.0.0.html][Semantic 
 
 *[Released]*
 
+** v2.3.7 (2026-11-30)
+
+*** Changed
+
+- Continuous integration: every pull request now runs the suite on Byggsteg.
+
 ** v2.3.6 (2026-11-30)
 
 *** Changed

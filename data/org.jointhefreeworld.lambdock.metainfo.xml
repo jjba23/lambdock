@@ -78,6 +78,11 @@
   </screenshots>
 
   <releases>
+    <release version="2.3.7" date="2026-11-30">
+      <description>
+        <p>Continuous integration: every pull request now runs the suite on Byggsteg.</p>
+      </description>
+    </release>
     <release version="2.3.6" date="2026-11-30">
       <description>
         <p>The badges under <code>badges/</code> are the crystal-glass set of ggg 2.4.0.</p>
