@@ -94,6 +94,9 @@ cargo test --offline --locked -- \
 
 %changelog
 * Mon Nov 30 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.7
+- Continuous integration: every pull request now runs the suite on Byggsteg
+
+* Mon Nov 30 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.6
 - The badges are the crystal-glass set of ggg 2.4.0
 * Sun Nov 29 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.5
 - Pin the jointhefreeworld channel at its v2.0.2 revision
