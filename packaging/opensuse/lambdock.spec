@@ -16,7 +16,7 @@
 #
 
 Name:           lambdock
-Version:        2.3.9
+Version:        2.3.10
 Release:        0
 Summary:        Wayland desktop dock customizable with GNU Guile Scheme
 License:        MIT
@@ -93,6 +93,8 @@ cargo test --offline --locked -- \
 %{_datadir}/guile/site/3.0/lambdock
 
 %changelog
+* Wed Dec 02 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.10
+- Every asset ~dokgen~ writes is copied beside the chapter, so a published API reference no longer 404s on ~dokgen-index.json~ and ~dokgen-mermaid.js~.
 * Wed Dec 02 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.9
 - Builds against Guix master at ecbebf72 and the channel that carries jointhefreeworld 2.0.9; nothing else changed.
 * Mon Nov 30 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.8
