@@ -7,7 +7,7 @@
 name = "lambdock"
 # The version that ships, and the one the Makefile installs and the packaging
 # reads. The crate is never published, so this is the only place it is written.
-version = "2.3.10"
+version = "2.3.11"
 edition = "2021"
 # The vendored GTK stack needs it: pango-sys 0.22 and its siblings refuse to
 # build on an older rustc, and a package that names the floor fails with a
