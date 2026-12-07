@@ -78,42 +78,42 @@
   </screenshots>
 
   <releases>
-    <release version="2.3.11" date="2026-11-30">
+    <release version="2.3.12" date="2026-11-30">
       <description>
         <p>Continuous integration: every pull request now runs the suite on Byggsteg.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-30">
+    <release version="2.3.12" date="2026-11-30">
       <description>
         <p>The badges under <code>badges/</code> are the crystal-glass set of ggg 2.4.0.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-29">
+    <release version="2.3.12" date="2026-11-29">
       <description>
         <p>Pin release: the collection moves to its v2.0.2 revision, which carries <code>guile-dokgen</code> 0.23.2.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-29">
+    <release version="2.3.12" date="2026-11-29">
       <description>
         <p>Packaging only: every recipe builds the same tree with <code>cargo xtask install</code>, Void builds it with <code>xbps-src</code>, Debian installs it without recommendations, and a container run checks the installed files on each distribution.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-26">
+    <release version="2.3.12" date="2026-11-26">
       <description>
         <p>The pinned Guix channel carries <code>guile-dokgen</code> 0.12.0, so the published API reference folds the source behind each definition into a panel a reader opens, and reads on a quieter page with translucent surfaces.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-24">
+    <release version="2.3.12" date="2026-11-24">
       <description>
         <p>The Arch recipe builds again. It listed <code>wayland-scanner</code> as a build dependency, and no Arch package has that name — <code>wayland</code>, already a dependency, provides the binary; it changed into <code>lambdock</code> while GitHub packs the tag as <code>lambdock-&lt;version&gt;</code>, so the build ran in the wrong directory; and it installed the licence from <code>COPYING</code> while the project's MIT text is <code>LICENSE</code>, which stopped the install phase.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-24">
+    <release version="2.3.12" date="2026-11-24">
       <description>
         <p>The Home Folder row no longer depends on the environment. An item's menu resolved the user's home from <code>$HOME</code> and gave up when a session did not export it; it asks GLib (<code>g_get_home_dir</code>, which falls back to the passwd entry) now, so a file manager gets its row from a dock started by any session unit.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-24">
+    <release version="2.3.12" date="2026-11-24">
       <description>
         <p>Auto-hide hides sooner, and you say how much sooner. The countdown after the pointer leaves was a fixed 600 ms, which made the dock feel sticky; the default is 350 ms now and the countdown is the setting <code>dock-autohide-delay</code> (milliseconds, 0 to 3000), used for the popover-close countdown too and settable from the settings file, the REPL and the Preferences window.</p>
         <p>The About dialog no longer takes the dock with it. Closing it destroyed the window inside its own close handler, after the handler had already dropped the application's only reference to it, so opening About a second time crashed the dock; it is hidden rather than destroyed now, as the launchpad and the Preferences window already were.</p>
@@ -121,170 +121,170 @@
         <p>Three more widgets -- swap, the load average and uptime -- join the dynamic items, and two grew a knob: <code>clock-item</code> takes <code>#:format</code> and <code>battery-item</code> takes <code>#:device</code> and <code>#:meter?</code>.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-23">
+    <release version="2.3.12" date="2026-11-23">
       <description>
         <p>Every recipe names the release it builds. The crate, the lockfile, the Nix expression and the Arch and RPM recipes still carried 2.2.3 or 1.4.0 while the tags ran to 2.2.8, so a package built from any of them claimed a version several releases behind what it shipped. They all say 2.2.9 now, and this file names the release.</p>
         <p>Void Linux has a recipe. <code>packaging/voidlinux/template</code> builds the dock with the distribution's cargo build style -- the crate graph is vendored, so the build reaches no registry -- and installs it through <code>cargo xtask install</code>, which is the install every other recipe runs too.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-20">
+    <release version="2.3.12" date="2026-11-20">
       <description>
         <p>The dock item for an app that is running but not pinned now sits on the same baseline as the pinned ones. The tracker created that item without the layout pass the rest of the row had already been through, and every item's cell holds a glass-shelf reflection slot whose band is part of its height: with the band left invisible the item hung a band below its neighbours and mirrored nothing under itself. Only the shelf themes showed it. The tracker now re-measures the dock after it adopts an app, as drag and drop, the poof animation and a settings reload already did.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>The Nix package wraps the dock so the GPU is usable. A GTK cannot create an EGL display out of a closure that ships no EGL vendor, and a GTK without one stops at the software renderer: the shelf's keystone and tilt are drawn as a plain rectangle and every frame -- every step of a fish-eye hover included -- is composited on the CPU. The wrapper now appends the driver directories to <code>LD_LIBRARY_PATH</code> (<code>/run/opengl-driver/lib</code> on NixOS, <code>/usr/lib64</code> and <code>/usr/lib/x86_64-linux-gnu</code> elsewhere), appending them so the closure still wins for every library it ships.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>A dock whose GTK cannot create an EGL display is a rectangle instead of a hot-pink screen. GTK falls back to the cairo renderer there, and the shelf's keystone and tilt are a projective transform that cairo does not have: rather than skipping it, cairo paints the whole surface in its "unsupported node" colour, which is a flat hot pink slab with square corners -- and the CPU compositing behind it is also why the fish-eye was slow. The dock now asks the surface's renderer first, leaves the slab flat when it cannot project, keeps the pointer mapping in step, and says in the log which renderer it got and why it is slow.</p>
         <p>A fresh dock also wears its shelf's keystone from the first frame. The shape was applied before the state owned the shelf frame, so a dock came up flat -- and laid out without the room the flare reserves -- until the first reload, which is what made the shelf jump when a setting was changed.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>Changing a theme no longer crashes the dock. A dynamic item kept a borrowed copy of its poller's name: the string was freed when the item was built and freed again on the next reload, which glibc reports as a double free and turns into an abort, so the dock vanished the moment any setting rebuilt its row. The item keeps its own copy now.</p>
         <p>Magnifying is about half the CPU it was. A reflection used to be drawn once per fade band -- fourteen clipped copies of the icon inside a blur -- and the mirrors are repainted on every magnification step, so a hover sweep over a 27-item dock spent two thirds of its CPU there; the fade is one linear-gradient mask over one draw now, and the layout step widens with the pointer so a fast sweep stops re-measuring the whole row on every frame. A hide and a reveal were measured at 3-4 jiffies and left alone.</p>
         <p>Separators come in five styles, chosen per item with <code>(separator-item #:style 'pill)</code>: the theme's own line, an engraved groove, a short pill, a bead, or a plain gap. Every theme answers all five, and the Platinum themes now draw the short fading groove of OS X Mavericks instead of a divider that spans the slab.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>A dock that changed a setting used to stay slow afterwards: the reload rebuilt the row but left the hover bookkeeping describing the old one, so the dock believed its icons were still magnified, stopped reserving the room the fisheye paints into, and then grew its layer surface back one compositor reconfigure per hover frame. The reload puts the row back at rest before it re-applies the dimensions. Auto-hide no longer re-measures the whole row on the frame its slide starts, the clickable region of a hover is widened once instead of once per frame, and a destroyed dock takes the CSS provider that hides the theme's running-app dot with it. A theme written with the label the Preferences window shows -- <code>(dock-theme "Glass Dark")</code> -- is reduced to its stylesheet name instead of producing a class and a file name GTK cannot use, which left the dock with no theme at all.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>Pointer safety, as reported by the repository's code scanning. When window tracking is unavailable the dock logs the reason, and it read that reason from a <code>GError</code> a failing backend is not obliged to fill in -- a null dereference on exactly the sessions where tracking does not start. The error is read through an <code>Option</code> now. Eight further reports were the same shape, a null check in one statement and a dereference a few lines later: the walks over an item's windows, the tracker's title and state updates and a debug assertion take a reference once instead of re-deriving it per field, and three window helpers lost their pointers entirely. The array walker behind the desktop-entry cache checks the array and the index now, so a malformed array cannot be read past its end.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>The documentation caught up with the code. The project's vision had been describing a C project since before the port; it now describes the Rust tree, the ownership model the recent releases built, and the honest remainder. The developer guide answers "who frees what" with a table, and states the rule that keeps the raw pointer at the boundary only. The item inspector -- the "Why is this item here?" rows -- is in the user guide for the first time, and the test counts, the line counts and the C-isms in the internals page were corrected. Nothing the program does changes.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>The tracker's record owns its text. The record the dock keeps for one window of the session held its title and app id as GLib strings it freed and re-duplicated on every event; both are owned values now, copied once where the compositor's pointer is valid, and the setters take a borrowed string instead of a pointer, so the X11 backend no longer duplicates what it just read. The app-id change that a late-loading profile triggers is also ordered by the compiler now: the old id is taken out of the record before the new one is written, because the detach looks the old item up by it. Nothing a user sees changes.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>A tracked window owns its title. The record the dock keeps for each window of a running app was a C mirror holding a GLib string it freed and re-duplicated on every title event; it is a plain Rust record in a box now, with the text copied once where the compositor's pointer is valid and compared as a value, so a redundant title event still costs nothing. The tracker's own record stopped being a C mirror too, and an item's layout key is a <code>String</code> instead of a GLib string the caller had to free. Nothing a user sees changes.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>Half of the dock's API takes a dock, not a pointer to one. Thirty-three functions opened by asking whether their argument was null and then worked on the borrow anyway; they take a reference now, so the null branch is gone and the signature says whether the function reads or writes. The callbacks GTK, GLib and Xlib invoke keep their raw pointer, because that is where the pointer arrives, and the one place that needs a value outliving the call takes it before the borrow becomes a reference. Nothing a user sees changes.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>The dock's lists are Rust's. The row and the tracked windows were <code>GList</code>s walked by hand with a null-checked cursor, and the fisheye's cached item centres were a <code>GArray</code> in a <code>void*</code>; they are a <code>Vec</code> of items, a <code>Vec</code> of windows and a <code>Vec</code> of centres now, so the walks are iterator chains and the mutations are <code>push</code>, <code>retain</code> and <code>partition</code>. The layout order no longer round-trips through duplicated GLib strings, and one use-after-free is gone: an item whose last window closed was freed while the row still held its pointer, so the next tracker event walked freed memory. Nothing a user sees changes.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>A dock's state owns its widgets. <code>LambdockState</code> kept nine widgets, the monitor, the size group and five CSS providers as raw <code>void*</code> fields, because it started life as a mirror of a C struct the C half read through a header. That half is gone, so the fields are owned <code>Option</code>s: setting one to <code>None</code> is how the dock lets go of a widget it is destroying, and dropping the state drops the rest. The state is boxed instead of <code>g_malloc0</code>ed, so the references are released rather than leaked past the free, and twenty-three functions that took a raw pointer, checked it for null and then dereferenced it anyway now take a reference. Nothing a user sees changes.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>An item's text owns itself. <code>ItemText</code> used to be two GLib strings that the caller freed through <code>lambdock_item_text_clear</code>, so every early return in every caller was a leak waiting to happen — and the wording module needed sixteen <code>unsafe</code> functions to fill them in. It is two <code>String</code>s now, the constructors take <code>Option&lt;&amp;CStr&gt;</code> and return the text by value, the free function is gone, and <code>core/item_text.rs</code> has no <code>unsafe</code> left. Translated messages with substitutions still go through <code>printf</code> so a translator may reorder placeholders, behind safe helpers that return a <code>String</code>. Nothing a user sees changes.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>The leaf APIs stop inventing unsafe. Translating a message is a safe function now — gettext returns memory it owns, so a <code># Safety</code> section about the result's ownership was describing nothing the caller had to promise — and the CSS-class toggle takes a widget and a <code>&amp;str</code> instead of a raw <code>GtkWidget*</code> and a C string. <code>shelf_edge_class</code> answers a <code>&amp;'static str</code>, the shelf's four edge classes are set without a pointer round trip, and the two directory monitors are owned by the process instead of being passed to <code>mem::forget</code>. Nothing a user sees changes.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>The translations load in the Nix package. The wrapper the Nix build puts in front of the binary points GTK and GIO at its closure, but a C library's locales are a file of their own: without <code>LOCALE_ARCHIVE</code> the process locale is unsupported — GTK said so once — and gettext fell back to the C locale, so the dock stayed English however many catalogues the install had placed in <code>share/locale</code>. The package now carries <code>glibc-locales</code> and hands its archive to the wrapper.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>An installed dock finds its Scheme modules again. Every packaged copy — a Nix profile, a Guix profile, a Flatpak, the container — died at startup with <code>no code for module (lambdock core)</code>, because the dock put one path on Guile's load path: the relative <code>scheme</code>, which only resolves when the binary is run from the source tree. The installed directory was compiled in only when the build set <code>LAMBDOCK_SCHEME_DIR</code>, and no recipe did. The dock now derives the prefix from its own location when the build named no directory, every recipe names one, and the same fallback gives the translations their <code>share/locale</code> — which <code>bindtextdomain</code> was never given, so the dock always spoke English.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>The C seam the port left behind is gone. Every module used to export its functions with <code>#[no_mangle] pub extern "C"</code>, and modules called each other through <code>extern "C"</code> blocks that named their own crate; nothing outside the crate calls in any more, so the 381 attributes are removed, 68 cross-module calls are ordinary imports, 411 definitions moved to the Rust ABI, and only the 57 functions C really calls -- GLib timeouts and idles, GTK tick callbacks and signal handlers, the Wayland listener tables, the Xlib error handler and the four Guile subrs -- keep it. Four hundred functions take no raw pointer; the ones whose bodies need no unsafe are plain <code>fn</code> now. Nothing a user sees changes: the suite, the lints, a run on niri and a REPL-driven reload are the same as before.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-17">
+    <release version="2.3.12" date="2026-11-17">
       <description>
         <p>The dock is a Rust crate, and it docks. The port from C finished with the widget layer, so the build is cargo and the binary holds no C of its own; the manual and the developer guide now describe the tree that exists, and the pinned Guix shell and the Nix dev shell carry a full Rust environment — clippy, rustfmt, rust-analyzer with the standard library's sources, and gdb for the debug task — while no longer carrying Meson, Ninja or Xvfb, which the crate and the display-free suite do not need. Two fixes came with it. The link order now puts gtk4-layer-shell before libwayland-client, without which the library never initialises and a compositor that implements layer shell gets a window that does not dock; and the counters and the dock registry stopped being <code>static mut</code>, which the compiler was allowed to read as "nobody else is looking".</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-15">
+    <release version="2.3.12" date="2026-11-15">
       <description>
         <p>The dock explains itself and shares itself. An item's popover now offers the application's own extra launchers, read from its desktop entry's Actions= list, and a row that expands to show the launcher line that created the item, the desktop entry it resolved, the icon name and whether the theme had it, and the poller that drives it. A dock can mirror another dock by file name or path, optionally filtering by kind or excluding item keys, instead of listing items of its own. A compositor restart pauses window tracking instead of resetting it: the items and their order stay, and a Reconnecting label says why nothing is tracked. The launchpad reaches the dock's stacks and trash from a row under its search field. Dynamic pollers now share a budget, and a configuration that exceeds it is reported. Finally, Save settings.scm writes the resolved dock -- settings, Preferences overrides and layout order -- to the state directory and opens it, which is the inverse of the loader and a reproducible bug report.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-12">
+    <release version="2.3.12" date="2026-11-12">
       <description>
         <p>An X11 session gets a dock now, not an ordinary window in the corner. The dock speaks EWMH on a connection of its own: the window list, titles, application ids and window state come from the standard root and per-window properties, and focus, close and minimize are the standard requests. Its own window declares itself a dock, sits on the configured edge and publishes a strut, so maximized windows stop at the dock instead of covering it. Auto-hide needs a surface a compositor can push off screen, so it stays off on X11 and the dock says so once. GNOME on Wayland implements neither protocol; it now names what is missing. X11 support is optional at build time: a GTK built without the X11 backend still builds a Wayland-only dock.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-05">
+    <release version="2.3.12" date="2026-11-05">
       <description>
         <p>The unit tests no longer resolve icons through the icon theme of the desktop running them. They used whatever theme was configured, so on a desktop whose theme lacks utilities-terminal the dock logged its icon fallback and GLib's fatal-warning policy aborted the accessibility and dock-item suites. The build now pins the test icon theme to Adwaita through a fixture XDG_CONFIG_HOME; no assertion changed, and the suite is green on a machine that ships neither Adwaita's application icons nor utilities-terminal.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-05">
+    <release version="2.3.12" date="2026-11-05">
       <description>
         <p>The showcase recording plays 1.25x faster, shows each theme family on a wallpaper of its own temperature (galaxy, mountain haze, warm dusk, blue ocean) and closes by applying the settings this machine runs to the live dock: Platinum on its shelf at -17 with 48 px icons five pixels apart. The popover row that the previous rename had mangled reads "Close All" again, and the guide is rewritten in the register of the thing it describes.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-05">
+    <release version="2.3.12" date="2026-11-05">
       <description>
         <p>The manual is split into eight pages under docs/, one per task (getting started, the dock itself, configuration, theming and the shelf, the REPL, internals, development, contributing), and the README is a landing page that indexes them. Every heading kept its CUSTOM_ID and every cross-reference was rewritten to the page that now owns the section, with all file and anchor links resolved against the tree. No code changed.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-05">
+    <release version="2.3.12" date="2026-11-05">
       <description>
         <p>Startup and a hot reload now read the dock's settings through one reader instead of each reading its own subset. A reload used to build its stylesheet before it had read the new icon size, so the shelf indicator was decided from the previous size; the same split is how a setting could reach one path and not the other.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-05">
+    <release version="2.3.12" date="2026-11-05">
       <description>
         <p>Every theme and look is now named after its material, not after the desktop it was traced from: Brushed, Frost, Platinum, Dune, Stage and Glass join Luna, Aurora, Seven, Tiles and Island, and the old names and short aliases are removed. A settings file that still names an old theme resolves to the default, and the changelog carries the migration table.</p>
         <p>Popover menus keep the dock's own material again: the shelf modifier no longer repaints them, and every hovered row clears WCAG AA contrast against its background. The worst case across the nineteen themes is 4.50:1.</p>
         <p>The shelf is also laid out on the first frame now, instead of waiting for the next reload, and the dock's runtime state paths are named in one place.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-02">
+    <release version="2.3.12" date="2026-11-02">
       <description>
         <p>Every running application painted its indicator twice: the theme draws a dot at the bottom of the button, and the glass shelf draws its own bead on the slab. The rule that was supposed to silence the theme's dot sat in the shelf stylesheet, which is loaded before the theme -- and GTK resolves competing declarations from providers of the same priority by the order they were added, not by specificity, so the rule never won.</p>
         <p>The suppression is now attached after the theme, only while the glass actually draws the bead, and the user's own stylesheet still wins over both. A test renders a button in both states and asserts the pixels.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-02">
+    <release version="2.3.12" date="2026-11-02">
       <description>
         <p>Separators, gauges and clocks keep their reserved reflection band -- they line up with the icons beside them -- but they no longer cast the icon's contact shadow, which is the pool an icon makes on the glass and had no business hanging under a divider.</p>
         <p>The running indicator reads again: the bead is larger than the reference's 12x3px proportions, drawn as a bar with crisp edges rather than a blob that fades in every direction, and the dark pool under it is tight enough to sit around the bead instead of turning the whole band into a grey smear.</p>
         <p>Changes made in the Preferences window, by dragging icons around, or by anything else writing the local state under ~/.local/state/lambdock are now picked up as they happen: the dock watches that directory and re-reads its settings when it settles, and a preference is persisted before it is applied.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-11-02">
+    <release version="2.3.12" date="2026-11-02">
       <description>
         <p>The Platinum material is no longer an estimate. The install image carries the real the reference dock, so the platinum slab is measured off its own artwork: the outer lip is 1px of black with 2px of white in front of it that brightens towards the middle of the dock, the drop shadow starts at 0.60 against the slab and fades over 18px, the running indicator is a 12x3 white bead on a 54x12 cyan glow, the folder panel is charcoal with a light bevel, and the divider is a two-pixel engraved groove.</p>
         <p>The side-dock indicator got its own measurements (it is a tall bead on a narrow glow, not the bottom one rotated), and the contact shadow under each icon is the elliptical pool the real dock had instead of a grey stripe -- which is what had kept that decoration switched off. The dock's menus also follow the reference dock's wording: "Open" for an application, a stack and the trash, and "View content as a grid/list" for a stack's view switch.</p>
         <p>Dragging an icon out of the dock now bursts it into a puff of smoke, as the real dock did: a third of a second of smoke sized to the icon, in the icon's own place, with the dock keeping its width until the puff clears and the remaining icons closing the gap afterwards. The burst is deterministic arithmetic in the core (fourteen puffs that start spread out, travel outwards and die from the outside in) drawn by a frame-clock widget, so both halves are tested -- the cloud without a display, the widget in a real window.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-31">
+    <release version="2.3.12" date="2026-10-31">
       <description>
         <p>The round that finished the list of known rough edges. Nothing about how the dock behaves changed; what changed is where the code keeps its values and who owns them.</p>
         <p>The meter's geometry and its green/amber/red thresholds are now pure, unit-tested functions, and the drawing code only paints what they describe. The glass shelf's value types moved into the pure core layer, so the core headers no longer include the application header or a widget header -- and the application header no longer includes libguile.h at all, because the only Scheme value it carried is an opaque handle now.</p>
         <p>Dynamic-item pollers go through the Guile bridge (one opaque handle in, one plain reading out), the desktop-entry cache is a single value with one owner, the icon search paths are built from explicit inputs and tested, and the dock's window model (tracking, running/focused/minimized styling and the app-id lookup) moved out of dock_item.c into its own file.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-31">
+    <release version="2.3.12" date="2026-10-31">
       <description>
         <p>Two theme families, and whole-dock recipes. Brushed (the flat gloss strip the icons sit inside) and Glass (the 26 Liquid Glass pill, light and dark) join the built-in themes, Frost's dock now carries its own 3D shelf material, and Aurora and Seven (the glass superbar) complete the taskbar family, which is now consistent: all five are taskbars, all draw 32px icons, and they differ only where their era did.</p>
         <p>Twenty look recipes set a whole dock in one line -- "(define dock-look 'platinum-dark)" brings the theme, the icon size and spacing, the end padding, the dock/taskbar mode, the window titles and every glass-shelf number, plus the fisheye, because shelf docks magnify and no taskbar did. Anything you define yourself still wins, and "(apply-look! 'glass)" restyles a running dock. Every recipe is unit tested for completeness.</p>
@@ -292,100 +292,100 @@
         <p>The launchpad loses its "Applications" title -- the grid of what is installed is the screen -- and its close button sits on the left by default, with a new dock-launchpad-close-side setting (and Preferences row) to move it to the right. The Preferences window gains a "Dock items" card that appends a trash can, a clock, or a RAM, CPU, temperature or battery meter to the dock, stored with the drag-and-drop layout so it survives a restart.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-29">
+    <release version="2.3.12" date="2026-10-29">
       <description>
         <p>Measured where a hover frame's time goes: the dock's own magnification arithmetic costs about 30 microseconds per frame (0.2% of a frame), while the process reads zero CPU when idle or hidden and about 7% of one core during an active hover sweep -- so the remaining cost is GTK laying the row out and painting it, which is what magnification is.</p>
         <p>Edge behaviour audited with a real pointer: nothing is clipped at the ends of the row, the row widens without jumping vertically, and the screen edge does not bounce (12 rapid crossings in and out of the dock give zero hides; 12 jitters along the reveal strip give exactly one reveal).</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-29">
+    <release version="2.3.12" date="2026-10-29">
       <description>
         <p>Auto-hide reveals again. The input region that makes the trigger strip reachable was set but never committed -- Wayland surface state is double buffered and a dock that has finished sliding draws nothing -- so the compositor kept the dock-shaped region and the strip stayed dead. It now asks for the frame that commits it.</p>
         <p>A pointer that rests on the strip while the dock slides away under it never crosses back into it, so motion on the strip now reveals the dock, not only a crossing. A reveal that arrives while a hide is starting is turned around instead of dropped, and a leave is only ignored while the dock is actually moving. The strip itself is 4 px instead of 2, and LAMBDOCK_DEBUG=1 traces the whole sequence with timestamps.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-29">
+    <release version="2.3.12" date="2026-10-29">
       <description>
         <p>Packaging fix: the render-budget test skips itself when there is no display server instead of aborting inside gtk_init, so a sandboxed package build's check phase passes. Nothing changed in the dock itself.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-29">
+    <release version="2.3.12" date="2026-10-29">
       <description>
         <p>Auto-hide works again: while the dock is tucked away or sliding, the whole surface takes input, because the only part of it on screen is the trigger strip -- which the dock-shaped input region had cut away. Once the dock is out, the region is the slab plus the icons again, and it is only re-set when it changes.</p>
         <p>The hover path is now measured and tested rather than eyeballed: render counters record layout steps, geometry-cache rebuilds, paints and surface resizes, and a test drives the real hover path to assert the budget (no surface resizes, fewer geometry rebuilds than frames, and no work at all for sub-pixel pointer jitter). Item geometry is cached per layout change instead of re-queried every frame.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-29">
+    <release version="2.3.12" date="2026-10-29">
       <description>
         <p>Hovering the dock no longer resizes it. Growing the icons under the pointer made GTK resize the window, and on Wayland that means a buffer re-allocation and a compositor reconfigure on every pointer frame -- the flicker and torn pixels along the dock's edges. The room the row spreads into is reserved once, before the pointer starts magnifying, so the surface keeps its size for the whole hover.</p>
         <p>The reserved room (including the headroom the dock always had above its capsule) is now cut out of the surface's input region, so the invisible band around the dock can no longer swallow clicks meant for the windows underneath.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-29">
+    <release version="2.3.12" date="2026-10-29">
       <description>
         <p>The clock item is an analogue face instead of a time string: a squircle body with a brushed bezel, a paper dial, tick marks, three hands and a sweep of glass, all drawn from geometry so it stays crisp at any dock-icon-size. It keeps its own colours -- a watch face is an object -- and takes one icon cell instead of a string's width, and its hands follow the system clock while the item's poller keeps naming the reading for the tooltip and the screen reader.</p>
         <p>The face's geometry is a pure function with its own test, and the showcase recording and stills are re-recorded with it.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-29">
+    <release version="2.3.12" date="2026-10-29">
       <description>
         <p>Dynamic items line up with the icons beside them. A gauge, a separator and the clock used to measure shorter than an icon and hang at the bottom of the row; on a shelf theme the gauges also sat a whole reflection band lower, because a meter dropped the reflection slot that reserves that band. Every item now carries one icon-sized cell, keeps its reflection slot whether or not it has artwork to mirror, and a separator fills its cell.</p>
         <p>The showcase recording and its stills are re-recorded with the fix.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-29">
+    <release version="2.3.12" date="2026-10-29">
       <description>
         <p>The showcase recording now shows the two Platinum materials the way their stylesheet intends: the polished platinum slab with the icons mirrored onto the glass in front of them, which needs the dock's shelf geometry as well as the theme. The montage gives each of them a longer beat, and the REPL helper it teaches applies the theme and the geometry in one expression.</p>
         <p>The Preferences scene shows the dialog on its own: the demo clears its terminals first, the popover row it clicks targets Close All again, and the dialog opens floating at the size the scene uses, clear of the caption. The taskbar scene is captioned for what it shows instead of promising window titles, which this layout measures away.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-29">
+    <release version="2.3.12" date="2026-10-29">
       <description>
         <p>The showcase recording is now framed and captioned like a product video, and every scene in it was re-filmed and checked against its caption: auto-hide at the screen edge, fish-eye magnification, launching with running indicators, the window popover, the dock's own menu and the Preferences window, a folder stack, the launchpad filtered from the REPL, a live Guile REPL session changing the icon size and the themes, and the Luna taskbar mode. The recording now contains exactly one cursor -- the compositor's own -- instead of one drawn in post.</p>
         <p>Also in this release: the launchpad search field takes the keyboard as soon as the launchpad opens, launching minimizes and restores the focused window on compositors that support it, larger launchpad tiles, a rebuilt Luna theme, and a quality pass over running the dock across compositors without wlr-layer-shell or wlr-foreign-toplevel.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-28">
+    <release version="2.3.12" date="2026-10-28">
       <description>
         <p>Lambdock is now licensed under the MIT License, and every source file says so. Stacks no longer offer the fan view: the icon grid and the list remain, and a settings file that still asks for the fan reads back as the grid. Under the hood the C side was rebuilt around explicit models -- the launchpad, the preferences window and the set of active docks -- with their arithmetic and filtering moved into pure functions that are tested without a display.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-27">
+    <release version="2.3.12" date="2026-10-27">
       <description>
         <p>The launchpad shows one tile per application again: desktop files that describe the same program, such as the distro package and the Flatpak export of it, are collapsed. A tile whose application is installed more than once offers which copy to start from its context menu, with where each copy comes from and the command it runs. The backdrop is denser, so the labels read over a busy desktop.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-26">
+    <release version="2.3.12" date="2026-10-26">
       <description>
         <p>The right-click menu of a dock item now carries actions that fit the application: browsers get New Window and New Private Window, and a running music player gets playback controls over MPRIS.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-26">
+    <release version="2.3.12" date="2026-10-26">
       <description>
         <p>The container image builds again: the Dockerfile now ships the desktop entry and AppStream metadata the build needs.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-10-26">
+    <release version="2.3.12" date="2026-10-26">
       <description>
         <p>Keyboard and screen-reader accessibility with a reduce-motion setting, a rebuilt stack fan that shows live file thumbnails, a configurable launchpad, and a roomier preferences window.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-09-07">
+    <release version="2.3.12" date="2026-09-07">
       <description>
         <p>Expanded test coverage and packaging improvements.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-09-06">
+    <release version="2.3.12" date="2026-09-06">
       <description>
         <p>Improved RPM packaging and stability fixes.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-08-31">
+    <release version="2.3.12" date="2026-08-31">
       <description>
         <p>Packaging and build refinements.</p>
       </description>
     </release>
-    <release version="2.3.11" date="2026-08-22">
+    <release version="2.3.12" date="2026-08-22">
       <description>
         <p>Added Podman/Docker builds and improved APT and RPM packaging.</p>
       </description>

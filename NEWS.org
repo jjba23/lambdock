@@ -11,6 +11,12 @@ This project adheres loosely to [[https://semver.org/spec/v2.0.0.html][Semantic 
 
 *[Released]*
 
+** v2.3.12 (2026-12-07)
+
+*** Changed
+
+- Pin Guix master and the channel that carries jointhefreeworld 2.0.14, and relock the flake inputs.
+
 ** v2.3.11 (2026-12-02)
 
 *** Changed
