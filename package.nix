@@ -1,7 +1,7 @@
 # lambdock -- hyper-hackable desktop dock for Wayland
 #
 # SPDX-License-Identifier: MIT
-# Copyright © Josep Bigorra <jjbigorra@gmail.com>
+# Copyright ?? Josep Bigorra <jjbigorra@gmail.com>
 
 {
   lib,
@@ -31,7 +31,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lambdock";
-  version = "2.3.12";
+  version = "2.3.13";
 
   strictDeps = true;
   __structuredAttrs = true;
