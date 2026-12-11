@@ -30,6 +30,8 @@ file is evaluated into that image at start and again on every save; a socket
 *[[https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop][REPL]]* evaluates forms in the same image, so inspecting the dock and mutating
 it are the same operation.
 
+[[file:./resources/img/screen-2026-12-11_23-48-00-32481.png]]
+
 #+name: lambdock-showcase
 #+caption: Recorded from a scripted nested niri session by =tools/record-demo/record-demo.sh= (1080 px): auto-hide at the screen edge, the fish-eye under the pointer, launching applications with running indicators, the multi-window popover, the dock's own menu and the Preferences window, a folder stack opened as a grid, the launchpad filtered from the REPL, a live Guile REPL changing the icon size and every theme, and the full-width Luna taskbar.
 [[file:resources/img/lambdock-demo.gif]]
