@@ -2,7 +2,7 @@
 <!-- lambdock, a hyper-hackable desktop dock for Wayland
 
      SPDX-License-Identifier: MIT
-     Copyright ?? Josep Bigorra <jjbigorra@gmail.com> -->
+     Copyright © Josep Bigorra <jjbigorra@gmail.com> -->
 <component type="desktop-application">
   <id>org.jointhefreeworld.lambdock</id>
 
@@ -105,7 +105,7 @@
     </release>
     <release version="2.3.13" date="2026-11-24">
       <description>
-        <p>The Arch recipe builds again. It listed <code>wayland-scanner</code> as a build dependency, and no Arch package has that name ??? <code>wayland</code>, already a dependency, provides the binary; it changed into <code>lambdock</code> while GitHub packs the tag as <code>lambdock-&lt;version&gt;</code>, so the build ran in the wrong directory; and it installed the licence from <code>COPYING</code> while the project's MIT text is <code>LICENSE</code>, which stopped the install phase.</p>
+        <p>The Arch recipe builds again. It listed <code>wayland-scanner</code> as a build dependency, and no Arch package has that name — <code>wayland</code>, already a dependency, provides the binary; it changed into <code>lambdock</code> while GitHub packs the tag as <code>lambdock-&lt;version&gt;</code>, so the build ran in the wrong directory; and it installed the licence from <code>COPYING</code> while the project's MIT text is <code>LICENSE</code>, which stopped the install phase.</p>
       </description>
     </release>
     <release version="2.3.13" date="2026-11-24">
@@ -192,22 +192,22 @@
     </release>
     <release version="2.3.13" date="2026-11-17">
       <description>
-        <p>An item's text owns itself. <code>ItemText</code> used to be two GLib strings that the caller freed through <code>lambdock_item_text_clear</code>, so every early return in every caller was a leak waiting to happen ??? and the wording module needed sixteen <code>unsafe</code> functions to fill them in. It is two <code>String</code>s now, the constructors take <code>Option&lt;&amp;CStr&gt;</code> and return the text by value, the free function is gone, and <code>core/item_text.rs</code> has no <code>unsafe</code> left. Translated messages with substitutions still go through <code>printf</code> so a translator may reorder placeholders, behind safe helpers that return a <code>String</code>. Nothing a user sees changes.</p>
+        <p>An item's text owns itself. <code>ItemText</code> used to be two GLib strings that the caller freed through <code>lambdock_item_text_clear</code>, so every early return in every caller was a leak waiting to happen — and the wording module needed sixteen <code>unsafe</code> functions to fill them in. It is two <code>String</code>s now, the constructors take <code>Option&lt;&amp;CStr&gt;</code> and return the text by value, the free function is gone, and <code>core/item_text.rs</code> has no <code>unsafe</code> left. Translated messages with substitutions still go through <code>printf</code> so a translator may reorder placeholders, behind safe helpers that return a <code>String</code>. Nothing a user sees changes.</p>
       </description>
     </release>
     <release version="2.3.13" date="2026-11-17">
       <description>
-        <p>The leaf APIs stop inventing unsafe. Translating a message is a safe function now ??? gettext returns memory it owns, so a <code># Safety</code> section about the result's ownership was describing nothing the caller had to promise ??? and the CSS-class toggle takes a widget and a <code>&amp;str</code> instead of a raw <code>GtkWidget*</code> and a C string. <code>shelf_edge_class</code> answers a <code>&amp;'static str</code>, the shelf's four edge classes are set without a pointer round trip, and the two directory monitors are owned by the process instead of being passed to <code>mem::forget</code>. Nothing a user sees changes.</p>
+        <p>The leaf APIs stop inventing unsafe. Translating a message is a safe function now — gettext returns memory it owns, so a <code># Safety</code> section about the result's ownership was describing nothing the caller had to promise — and the CSS-class toggle takes a widget and a <code>&amp;str</code> instead of a raw <code>GtkWidget*</code> and a C string. <code>shelf_edge_class</code> answers a <code>&amp;'static str</code>, the shelf's four edge classes are set without a pointer round trip, and the two directory monitors are owned by the process instead of being passed to <code>mem::forget</code>. Nothing a user sees changes.</p>
       </description>
     </release>
     <release version="2.3.13" date="2026-11-17">
       <description>
-        <p>The translations load in the Nix package. The wrapper the Nix build puts in front of the binary points GTK and GIO at its closure, but a C library's locales are a file of their own: without <code>LOCALE_ARCHIVE</code> the process locale is unsupported ??? GTK said so once ??? and gettext fell back to the C locale, so the dock stayed English however many catalogues the install had placed in <code>share/locale</code>. The package now carries <code>glibc-locales</code> and hands its archive to the wrapper.</p>
+        <p>The translations load in the Nix package. The wrapper the Nix build puts in front of the binary points GTK and GIO at its closure, but a C library's locales are a file of their own: without <code>LOCALE_ARCHIVE</code> the process locale is unsupported — GTK said so once — and gettext fell back to the C locale, so the dock stayed English however many catalogues the install had placed in <code>share/locale</code>. The package now carries <code>glibc-locales</code> and hands its archive to the wrapper.</p>
       </description>
     </release>
     <release version="2.3.13" date="2026-11-17">
       <description>
-        <p>An installed dock finds its Scheme modules again. Every packaged copy ??? a Nix profile, a Guix profile, a Flatpak, the container ??? died at startup with <code>no code for module (lambdock core)</code>, because the dock put one path on Guile's load path: the relative <code>scheme</code>, which only resolves when the binary is run from the source tree. The installed directory was compiled in only when the build set <code>LAMBDOCK_SCHEME_DIR</code>, and no recipe did. The dock now derives the prefix from its own location when the build named no directory, every recipe names one, and the same fallback gives the translations their <code>share/locale</code> ??? which <code>bindtextdomain</code> was never given, so the dock always spoke English.</p>
+        <p>An installed dock finds its Scheme modules again. Every packaged copy — a Nix profile, a Guix profile, a Flatpak, the container — died at startup with <code>no code for module (lambdock core)</code>, because the dock put one path on Guile's load path: the relative <code>scheme</code>, which only resolves when the binary is run from the source tree. The installed directory was compiled in only when the build set <code>LAMBDOCK_SCHEME_DIR</code>, and no recipe did. The dock now derives the prefix from its own location when the build named no directory, every recipe names one, and the same fallback gives the translations their <code>share/locale</code> — which <code>bindtextdomain</code> was never given, so the dock always spoke English.</p>
       </description>
     </release>
     <release version="2.3.13" date="2026-11-17">
@@ -217,7 +217,7 @@
     </release>
     <release version="2.3.13" date="2026-11-17">
       <description>
-        <p>The dock is a Rust crate, and it docks. The port from C finished with the widget layer, so the build is cargo and the binary holds no C of its own; the manual and the developer guide now describe the tree that exists, and the pinned Guix shell and the Nix dev shell carry a full Rust environment ??? clippy, rustfmt, rust-analyzer with the standard library's sources, and gdb for the debug task ??? while no longer carrying Meson, Ninja or Xvfb, which the crate and the display-free suite do not need. Two fixes came with it. The link order now puts gtk4-layer-shell before libwayland-client, without which the library never initialises and a compositor that implements layer shell gets a window that does not dock; and the counters and the dock registry stopped being <code>static mut</code>, which the compiler was allowed to read as "nobody else is looking".</p>
+        <p>The dock is a Rust crate, and it docks. The port from C finished with the widget layer, so the build is cargo and the binary holds no C of its own; the manual and the developer guide now describe the tree that exists, and the pinned Guix shell and the Nix dev shell carry a full Rust environment — clippy, rustfmt, rust-analyzer with the standard library's sources, and gdb for the debug task — while no longer carrying Meson, Ninja or Xvfb, which the crate and the display-free suite do not need. Two fixes came with it. The link order now puts gtk4-layer-shell before libwayland-client, without which the library never initialises and a compositor that implements layer shell gets a window that does not dock; and the counters and the dock registry stopped being <code>static mut</code>, which the compiler was allowed to read as "nobody else is looking".</p>
       </description>
     </release>
     <release version="2.3.13" date="2026-11-15">

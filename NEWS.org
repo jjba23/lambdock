@@ -1,4 +1,4 @@
-#+title: Changelog and News ????
+#+title: Changelog and News 📰
 #+author: Josep Bigorra
 #+email: jjbigorra@gmail.com
 #+options: toc:nil
@@ -134,7 +134,7 @@ guile-dokgen 0.23.2 and the rest of the collection at the same commit.
 - *Auto-hide hides sooner, and you say how much sooner.*  The countdown after the
   pointer leaves was a fixed 600 ms -- a dock that felt sticky, because a leave
   took most of a second before anything moved.  The default is now 350 ms and the
-  countdown is the setting ~dock-autohide-delay~ (milliseconds, 0 ??? 3000), used
+  countdown is the setting ~dock-autohide-delay~ (milliseconds, 0 … 3000), used
   for the popover-close countdown too, settable from the settings file, the REPL
   and the Preferences window.  The first hide after a dock appears keeps its own
   1 s, which is not the same moment.
@@ -687,7 +687,7 @@ guile-dokgen 0.23.2 and the rest of the collection at the same commit.
   binary is run from the source tree. The installed directory was compiled in
   only when the build set ~LAMBDOCK_SCHEME_DIR~, and no recipe did: not Guix, not
   Nix, not the Flatpak, not the container. Now the dock derives the prefix from
-  its own location (~<prefix>/bin/lambdock~ ??? ~<prefix>/share/guile/site/3.0~)
+  its own location (~<prefix>/bin/lambdock~ → ~<prefix>/share/guile/site/3.0~)
   when the build named no directory, and every recipe names one, so both the
   packaged and the hand-installed case work from any working directory. The same
   fallback gives the translations their ~<prefix>/share/locale~: ~main_app.rs~
@@ -1075,7 +1075,7 @@ guile-dokgen 0.23.2 and the rest of the collection at the same commit.
 
 
 - *The recipes are verified against a staged install.* =make install
-  DESTDIR=???= (and therefore =cargo xtask install --destdir=) was run into an
+  DESTDIR=…= (and therefore =cargo xtask install --destdir=) was run into an
   empty root and inspected: the binary, the desktop entry, the AppStream
   metainfo, the logo, all nine Scheme modules and the seven catalogues land where
   the recipes expect them, and the *installed* binary -- pointed at the staged
@@ -1158,7 +1158,7 @@ guile-dokgen 0.23.2 and the rest of the collection at the same commit.
   the launcher line that created the item, the desktop entry it resolved, the
   icon name and whether the theme had it, and the poller that drives it.
 - *A compositor restart is a pause, not a reset.* The dock keeps every item and
-  its order, shows a *Reconnecting???* label while the foreign-toplevel manager is
+  its order, shows a *Reconnecting…* label while the foreign-toplevel manager is
   gone, and takes the new window list when it comes back.
 - *The launchpad reaches the stacks and the trash.* A row under the search field
   opens the dock's stack and trash items; launchers are already in the grid.
@@ -1166,7 +1166,7 @@ guile-dokgen 0.23.2 and the rest of the collection at the same commit.
   intervals and logs a warning when they exceed
   ~LAMBDOCK_POLL_BUDGET_PER_SECOND~, so a configuration that polls every frame is
   reported instead of merely documented.
-- *The dock can be captured as text.* *Save settings.scm???* in the dock's own
+- *The dock can be captured as text.* *Save settings.scm…* in the dock's own
   menu writes the resolved dock -- settings, Preferences overrides and layout
   order -- to ~exported-<settings-stem>.scm~ under the state directory and opens
   it.  Scheme callers get ~dock-settings-scm~ and ~export-dock-settings!~.
@@ -2070,7 +2070,7 @@ nineteen themes, the worst is 4.50:1 and the Platinum hover is 8.79:1.
   and preference controls. The stack fan announces the selected card and its
   position, and keyboard focus is drawn with a visible ring on the dock, the
   launchpad, the stacks and the preferences window.
-- Reduced motion: the new `dock-reduce-motion?` setting (Preferences ???
+- Reduced motion: the new `dock-reduce-motion?` setting (Preferences →
   Accessibility) stops the dock's slide and fish-eye animations; the desktop's
   own `gtk-enable-animations` accessibility setting is honoured too, and changes
   there take effect on the running dock immediately.
@@ -2151,7 +2151,7 @@ nineteen themes, the worst is 4.50:1 and the Platinum hover is 8.79:1.
   which looks for a sibling whose name starts with the package name.
 
 ** v0.10.8 (2026-10-26)
-- Add a GTK4 preferences window. Right-click the dock and choose *Preferences???*
+- Add a GTK4 preferences window. Right-click the dock and choose *Preferences…*
   to change auto-hide, hover magnification, window tracking, dock/taskbar mode,
   icon size, spacing, capsule padding, screen edge, theme and every glass-shelf
   knob from the GUI. Each control applies live through the same `set-dock-*!`
@@ -2253,7 +2253,7 @@ nineteen themes, the worst is 4.50:1 and the Platinum hover is 8.79:1.
 
 ** v0.10.0 (2026-10-25)
 - `dock-capsule-padding`: how much room sits between the capsule's ends and the
-  first/last icon, in pixels (0 ??? 96, default 12). It was a compile-time
+  first/last icon, in pixels (0 … 96, default 12). It was a compile-time
   constant, which is why the dock's ends could not be matched to the shelf look one;
   the theme's own button padding still adds on top of it.
 - The shelf material is now measured rather than guessed: the slab is a wash that
@@ -2282,8 +2282,8 @@ nineteen themes, the worst is 4.50:1 and the Platinum hover is 8.79:1.
   instead of a dark blue pill.
 
 - The CPU, RAM and temperature meters are now *gauges* instead of text: a ring
-  drawn inside one icon slot that fills with the reading and goes green ??? amber ???
-  red as it climbs, with the value written in the middle ("42%", "54??C"). The
+  drawn inside one icon slot that fills with the reading and goes green → amber →
+  red as it climbs, with the value written in the middle ("42%", "54°C"). The
   drawing is a real stroked arc (GskPath with round caps), it takes its text colour
   from the theme and its size from `dock-icon-size`, `ram-item`/`cpu-item`/
   `cpu-temp-item` use it by default (`#:meter? #f` brings the old text form back),
