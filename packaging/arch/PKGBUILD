@@ -1,7 +1,7 @@
 # lambdock -- hyper-hackable desktop dock for Wayland
 #
 # SPDX-License-Identifier: MIT
-# Copyright ?? Josep Bigorra <jjbigorra@gmail.com>
+# Copyright © Josep Bigorra <jjbigorra@gmail.com>
 
 # Maintainer: Josep Bigorra <jjbigorra@gmail.com>
 pkgname=lambdock
