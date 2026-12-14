@@ -16,7 +16,7 @@
 #
 
 Name:           lambdock
-Version:        2.4.0
+Version:        2.4.1
 Release:        0
 Summary:        Wayland desktop dock customizable with GNU Guile Scheme
 License:        MIT
@@ -93,6 +93,8 @@ cargo test --offline --locked -- \
 %{_datadir}/guile/site/3.0/lambdock
 
 %changelog
+* Mon Dec 14 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.4.1
+- A page for the hover. The guide now has a Hover magnification section: what `dock-hover-style`'s four answers look like, which one to pick, that a look turns the magnification on or off but never chooses the curve, that an item can opt out with `#:hover-animate? #f`, and that reduced motion wins. The configuration page gained a section with the four values and the REPL calls, and the REPL, theming, internals, comparison-table, vision and developer pages name the style where they used to name only the fish-eye. Three long-standing defects went with the edit: a Wikipedia link and two comparison-table cells a bulk rewrite had left as "the shelf look", and a developer-guide reference to a reader function the previous release replaced.
 * Mon Dec 14 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.4.0
 - Hover magnification is three animations now, picked with `dock-hover-style`: `'fisheye` is the bell the dock has always drawn and stays the default, `'spotlight` grows only the icon under the pointer and leaves the ones beside it at rest, and `'swell` grows a whole block of the row before easing back. `'none`, like `dock-hover-animate? #f`, stops the magnification. The Preferences window's Hover magnification switch is a dropdown of the four answers, `set-dock-hover-style!` changes a running dock from the REPL, `configure-dock!` takes `#:hover-style`, and the exported settings file writes back the style the dock is drawing. Every style is the same transform-per-icon work, so a hover still costs what it did.
 * Fri Dec 11 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.14
