@@ -132,6 +132,53 @@ are packed into an overflow-visible
 (~GtkScrolledWindow~).  Mouse wheel and touchpad scrolls translate directly into
 movement along the dock's axis, horizontally or vertically.
 
+** Hover magnification 🔍
+:PROPERTIES:
+:CUSTOM_ID: hover-magnification
+:END:
+
+Icons grow under the pointer.  That part is not a setting: the size the icons
+reach and the reach itself are the dock's, and every item that has not opted out
+takes part.  What you choose is the *shape* of the hover, with
+~dock-hover-style~:
+
+| Style        | What grows                                                              | Pick it when                                                            |
+|--------------|-------------------------------------------------------------------------|-------------------------------------------------------------------------|
+| ~'fisheye~   | A bell: the icon under the pointer and the icons around it, together    | You want the reference dock's feel, the whole row swelling as you sweep |
+| ~'spotlight~ | Only the icon under the pointer; the row barely spreads                 | You want the highlight without the icons beside it moving               |
+| ~'swell~     | A block of the row, at full size out to half the reach, then a shoulder | You want a group of icons to grow together rather than one bell         |
+| ~'none~      | Nothing                                                                 | A row that must not move at all                                         |
+
+All three curves peak at 1.45x and reach 140 px either side of the pointer, so
+picking one changes the shape of a hover and not its strength -- and none of them
+resizes the dock's surface, because the room they paint into is reserved when the
+pointer arrives.
+
+#+begin_src scheme
+(define dock-hover-style 'swell)  ; 'fisheye (the default), 'spotlight, 'swell, 'none
+#+end_src
+
+- ~dock-hover-animate? #f~ still means "no magnification", and it is the same as
+  ~dock-hover-style 'none~.  The Preferences window's *Hover magnification*
+  dropdown edits the style, and turns the magnification back on with it.
+- A *look* decides whether the icons magnify, never which curve: apply a shelf
+  look to a dock whose style is ~'swell~ and it swells.  That is why every
+  taskbar look turns the magnification off and every shelf look turns it on (see
+  [[file:theming.org#looks][Looks]]).
+- One item can sit still while the rest of the row grows, with
+  ~#:hover-animate? #f~ -- separators and meters do it by default (see
+  [[file:configuration.org#the-dock-dsl][The dock DSL]]).
+- Reduced motion wins: with ~dock-reduce-motion? #t~, or with animations turned
+  off in the desktop, nothing magnifies whatever the style says (see
+  [[#accessibility][Keyboard and accessibility]]).
+- The style is also a REPL call, ~(set-dock-hover-style! 'spotlight)~, for a
+  running dock (see [[file:repl.org][the REPL]]), and
+  ~(get-dock-hover-style)~ answers with the curve that is drawing now, or
+  ~'none~.
+
+The chooser is the settings file or the dropdown; the numbers behind the curves
+are in [[file:internals.org#animations][the internals]].
+
 ** Auto-hide
 :PROPERTIES:
 :CUSTOM_ID: auto-hide
@@ -552,7 +599,7 @@ so a mouse click keeps the untouched look.
 *** Reduced motion
 
 ~dock-reduce-motion?~ (Preferences → *Accessibility* → *Reduce motion*) turns off
-the dock's slide animation and its fish-eye magnification.  The dock still gets out
+the dock's slide animation and its hover magnification.  The dock still gets out
 of the way and still responds to the pointer, it just does it in one step instead
 of animating.  Turning animations off in the desktop's own accessibility settings
 has the same effect -- ~lambdock~ watches the toolkit's ~gtk-enable-animations~

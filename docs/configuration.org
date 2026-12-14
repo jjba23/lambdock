@@ -166,7 +166,7 @@ nothing at all.
 | ~dock-launchpad-columns~      | ~0~                          | Launchpad tiles per row; 0 fits the screen, 3 … 14 is an upper bound.          |
 | ~dock-launchpad-blur?~        | ~#f~                         | Frosted, translucent launchpad backdrop (see [[file:using-the-dock.org#launchpad][The launchpad]]).                  |
 | ~dock-launchpad-close-side~   | ~'left~                      | Launchpad close button: ~'left~ or ~'right~ end of its header.                  |
-| ~dock-reduce-motion?~         | ~#f~                         | Turn off the slide and fish-eye animations (see [[file:using-the-dock.org#accessibility][accessibility]]).             |
+| ~dock-reduce-motion?~         | ~#f~                         | Turn off the slide and the hover magnification (see [[file:using-the-dock.org#accessibility][accessibility]]).            |
 | ~dock-auto-hide?~             | ~#f~                         | Slide the dock off the edge when unused.                                       |
 | ~dock-autohide-delay~         | ~350~                        | Milliseconds the pointer must be away (or a menu closed) before it slides out; 0 hides at once, 3000 is the longest. |
 | ~dock-show-when-clear?~       | ~#t~                         | Keep the dock visible when no window is open.                                  |
@@ -193,6 +193,8 @@ your file and what you can call yourself from the REPL:
  #:autohide-delay 350
  #:enable-repl? #t
  #:repl-socket-path "/tmp/lambdock-repl.sock"
+ ;; Hover magnification: which curve the icons grow with
+ #:hover-style 'fisheye
  ;; Shelf parameters (defaults shown): flat capsule
  #:shelf-tilt 0
  #:shelf-perspective 400
@@ -209,6 +211,54 @@ your file and what you can call yourself from the REPL:
  ;; Accessibility
  #:reduce-motion? #f)
 #+end_src
+
+** Hover magnification: picking a curve
+:PROPERTIES:
+:CUSTOM_ID: hover-magnification
+:END:
+
+~dock-hover-style~ is the curve the icons grow with under the pointer.  It is one
+of four symbols, and it is the only setting that shapes a hover: the size, the
+reach and the room reserved on the surface are the dock's, and they are the same
+for all of them.
+
+#+begin_src scheme
+(define dock-hover-style 'fisheye)      ; the bell the dock has always drawn
+;; (define dock-hover-style 'spotlight)  ; only the icon under the pointer
+;; (define dock-hover-style 'swell)      ; a block of the row at full size
+;; (define dock-hover-style 'none)       ; nothing moves
+#+end_src
+
+- ~'fisheye~ -- the default.  A cosine bell: the icon under the pointer and its
+  neighbours swell together, which is what makes a sweep over the row feel like
+  one motion.
+- ~'spotlight~ -- the icon under the pointer at full size, falling off a quarter
+  of the reach away, so the icons beside it stay where they were and the row
+  hardly spreads.
+- ~'swell~ -- everything within half the reach at full size, then a shoulder down
+  to the edge of the influence: a block of the row grows at once.
+- ~'none~ -- no magnification.  The long-standing
+  ~(define dock-hover-animate? #f)~ says the same thing, and a dock is allowed to
+  use either; the magnification happens when both agree on it.
+
+An unknown name is the fisheye rather than a still row, so a typo in a settings
+file shows the dock's own animation.
+
+The style is shared by the settings file, the Preferences window's *Hover
+magnification* dropdown and the REPL:
+
+#+begin_src scheme
+(set-dock-hover-style! 'spotlight)   ; the running dock, next frame
+(get-dock-hover-style)               ; -> spotlight (or 'none when nothing magnifies)
+#+end_src
+
+~export-dock-settings!~ writes the style the dock is drawing back into the
+exported file, so a dock restyled from the REPL or the window exports as it is.
+A *look* sets whether the dock magnifies -- taskbars never did, shelf docks
+always have -- and never which curve, so ~(apply-look! 'glass)~ keeps the style
+you chose.  What the three curves look like in use, and how they interact with
+the per-item ~#:hover-animate?~ opt-out and with reduced motion, is in
+[[file:using-the-dock.org#hover-magnification][Hover magnification]].
 
 ** The dock DSL: items and presets
 :PROPERTIES:

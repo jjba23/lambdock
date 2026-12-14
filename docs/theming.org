@@ -130,8 +130,10 @@ corner radii. A *look* is the whole dock. It sets, in one name:
 - the *size*: icon size, the gap between items, the end padding;
 - the *shape*: dock or taskbar, and all eight numbers of the glass shelf;
 - the *manners*: whether running apps show their window titles, and whether the
-  icons magnify under the pointer (shelf docks do, and no taskbar ever
-  did).
+  icons magnify under the pointer (shelf docks do, and no taskbar ever did).
+  Which curve they magnify with is not part of a look -- that is
+  ~dock-hover-style~, and it survives a look being applied (see
+  [[file:using-the-dock.org#hover-magnification][Hover magnification]]).
 
 ~lambdock~ ships one look per theme, and a single line asks for one:
 
@@ -250,9 +252,10 @@ identically where it matters and differ only where the era did:
 - window titles follow what the taskbar it names actually showed: *on* for Luna and Aurora
   (whose task buttons carried labels), *off* for 7, 10 and 11 (7 made
   "always combine, hide labels" the default, and nothing since has shown them);
-- none of them magnifies: the fisheye under the pointer is an the shelf look mannerism, so
-  all five recipes turn ~dock-hover-animate?~ off (and every the shelf look and stock look
-  turns it back on);
+- none of them magnifies: growing icons under the pointer is a shelf-look
+  mannerism, so all five recipes turn ~dock-hover-animate?~ off, and every shelf
+  look turns it back on.  The curve is not theirs to set: whichever
+  ~dock-hover-style~ you chose is the one a look turns on or off;
 - the gaps follow the chrome. Luna's task buttons touch, so ~luna~ keeps
   ~0~ of setting spacing; glass's glass tiles keep a few pixels, so Vista takes
   ~4~; the taller superbar takes ~6~; Tiles goes back to a compact ~4~; and
@@ -680,7 +683,7 @@ Two things to keep in mind:
   contact shadow under the icons, the mirror, and the running-app dot on the
   glass (white, over a soft shadow so it also reads on the pale platinum and
   gloss shelves). At ~0~ the dock uses the theme's own running indicator instead.
-- The mirror follows the fisheye magnification sideways, but the band stays the
+- The mirror follows the hover magnification sideways, but the band stays the
   same thickness, so hovering one icon never pushes the row up and down.
 
 *** Separators on the glass

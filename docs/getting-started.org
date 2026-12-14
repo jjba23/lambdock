@@ -36,9 +36,11 @@ auto-hiding directly to your setup.
 :CUSTOM_ID: who-it-is-for
 :END:
 
-- *People who miss the [[https://en.wikipedia.org/wiki/Dock_(the shelf look)][reference dock]]* --
-  and want it on a compositor where windows are told who is in charge.  Fish-eye magnification, a glassy capsule, running
-  indicators, window titles: all there, none of it proprietary.
+- *People who miss the [[https://en.wikipedia.org/wiki/Dock_(computing)][reference dock]]* --
+  and want it on a compositor where windows are told who is in charge.  Hover
+  magnification (a bell, a single-icon spotlight or a group swell: your call), a
+  glassy capsule, running indicators, window titles: all there, none of it
+  proprietary.
 - *Wayland minimalists* who keep a compositor, a terminal, and a small pile of
     well-chosen tools -- and want a dock that does not drag an
   [[https://en.wikipedia.org/wiki/X_Window_System][X11]] toolkit, a configuration
@@ -374,7 +376,7 @@ The package's wrapper appends the driver directories to =LD_LIBRARY_PATH=
 =/usr/lib/x86_64-linux-gnu= elsewhere), which is what lets GTK create an EGL
 display and draw the dock on the GPU. Without an EGL vendor GTK falls back to
 the software renderer: the dock then works, but its shelf is a plain rectangle
-instead of a keystone and the fish-eye is composited on the CPU, which is slow.
+instead of a keystone and every hover frame is composited on the CPU, which is slow.
 If a dock started that way says so in the log, the wrapper did not find your
 driver -- start it through [[https://github.com/nix-community/nixGL][nixGL]] or
 give =__EGL_VENDOR_LIBRARY_FILENAMES= the path of your

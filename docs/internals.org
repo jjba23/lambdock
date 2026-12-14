@@ -347,6 +347,15 @@ they share the room the surface reserves for a hover, and ~'none~ (or
 ~dock-hover-animate? #f~) skips it.  Each item can opt out with
 ~#:hover-animate? #f~.
 
+Which curve is read once per reload: ~bridge.rs~ asks ~(get-dock-hover-style)~
+and stores the answer in ~LambdockState::hover_style~, where the two spellings of
+"off" -- the boolean and the ~'none~ style -- arrive as one.  ~dock_window.rs~
+hands it to ~lambdock_hover_scale()~ in ~core/dock_motion.rs~ beside the radius
+and the maximum the surface's reserved room was computed from, so a style is a
+shape and not a strength.  That is also why the layout stepping, the cached item
+centres and the widened input region are the same for all three: restyling a
+running dock from the REPL does not touch its geometry.
+
 Magnifying does not re-render the icons. Asking an icon theme for an icon is not
 free -- every new pixel size means a fresh lookup, decode and resample of the
 artwork -- and the first version of this effect asked for one per icon for every
@@ -469,13 +478,13 @@ While tools like [[https://github.com/Alexays/Waybar][Waybar]] and
 [[https://github.com/elkowar/eww][EWW]] excel as status bars or custom widget
 dashboards, ~lambdock~ is specifically engineered as a hyper-hackable,
 Wayland-native high-performance application dock with an embedded Lisp engine and
-full GTK4 graphics core.  The comparison names other docks, toolkits and the shelf look
-APIs; [[file:getting-started.org#glossary][the glossary]] says what each one is.
+full GTK4 graphics core.  The comparison names other docks, toolkits and the
+macOS APIs; [[file:getting-started.org#glossary][the glossary]] says what each one is.
 
 | Feature / Dimension               | ~lambdock~                         | Cairo-Dock / Plank | Waybar             | EWW / Bar Engines     | reference dock        |
 |-----------------------------------+------------------------------------+--------------------+--------------------+-----------------------+-------------------|
 | Primary Design Target             | Application Dock                   | Application Dock   | Top/Bottom Bar     | Widget Dashboard      | Application Dock  |
-| Wayland Native (~wlr-layer-shell~) | ✅                                 | ❌ (X11 / WNCK)    | ✅                 | ✅                    | (the shelf look Quartz)    |
+| Wayland Native (~wlr-layer-shell~) | ✅                                 | ❌ (X11 / WNCK)    | ✅                 | ✅                    | (macOS Quartz)     |
 | UI Toolkit & Graphics Core        | GTK4 (GL / GSK)                    | GTK2 / GTK3        | GTK3               | GTK3 / Cairo          | Cocoa / Metal     |
 |-----------------------------------+------------------------------------+--------------------+--------------------+-----------------------+-------------------|
 | Config & Scripting Engine         | GNU Guile Scheme (Lisp)            | Static INI / C     | JSON / JSONC       | yuck (Custom DSL)     | Static plist      |
@@ -484,10 +493,10 @@ APIs; [[file:getting-started.org#glossary][the glossary]] says what each one is.
 | Hot-Reloading                     | ✅ Runtime Code, Docks & CSS  | ❌                 | ⚠️ Config/CSS      | ✅ Config/CSS         | ❌ (~killall Dock~) |
 | Thread-Safe Async Dispatch        | ✅ GLib ~g_idle_add~               | ❌                 | ⚠️ Thread sync     | ⚠️ IPC daemon         | ✅ GCD / Dispatch |
 |-----------------------------------+------------------------------------+--------------------+--------------------+-----------------------+-------------------|
-| Wayland Window Tracking           | ✅ ~zwlr_foreign_toplevel_v1~      | ❌ (X11 only)      | ⚠️ Taskbar module  | ❌ (External scripts) | (the shelf look Server)    |
+| Wayland Window Tracking           | ✅ ~zwlr_foreign_toplevel_v1~      | ❌ (X11 only)      | ⚠️ Taskbar module  | ❌ (External scripts) | (macOS Server)     |
 | Multi-Instance Window HUD         | ✅ Focus / Close / Close-All     | ⚠️ Basic menu      | ⚠️ Basic menu      | ❌ Manual IPC         | ⚠️ Basic menu      |
 | Dynamic Polling Widgets           | ✅ Scheme Thunks (RAM/CPU/Clock)   | ⚠️ C Plugins       | ✅ Custom modules  | ✅ Yuck pollers       | ❌ Static         |
-| Hover Magnification (Fish-eye)    | ✅ Cosine-Bell (Per-Item Toggle)   | ✅ (X11 composite) | ❌                 | ❌                    | ✅ Native         |
+| Hover Magnification               | ✅ 3 curves (~dock-hover-style~)   | ✅ (X11 composite) | ❌                 | ❌                    | ✅ Native         |
 | Dock Viewport Scrolling           | ✅ Mouse Wheel / Touchpad          | ❌                 | ❌                 | ❌                    | ❌                |
 | Smooth Auto-Hide Animations       | ✅ Frame-Clock Eased Slide         | ⚠️ Basic           | ⚠️ Basic           | ⚠️ CSS transitions    | ✅ Native         |
 |-----------------------------------+------------------------------------+--------------------+--------------------+-----------------------+-------------------|

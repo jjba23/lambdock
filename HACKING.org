@@ -941,8 +941,8 @@ before anything else.  It groups a dock instance's whole world:
   ~scrolled_window~, ~box_~, ~popover~, ~reconnect_label~ and the ~size_group~.
   Each is an ~Option~, and ~None~ means "not built yet" or "just destroyed".
 - Config mirror (read from Scheme): ~auto_hide~, ~show_when_clear~,
-  ~track_windows~, ~hover_animate~, ~icon_size~, ~theme~, ~config_path~, ~edge~,
-  ~orientation~.
+  ~track_windows~, ~hover_animate~, ~hover_style~, ~icon_size~, ~theme~,
+  ~config_path~, ~edge~, ~orientation~.
 - Animation: ~tick_cb_id~, ~anim_start_time~, ~current_margin~, ~start_margin~,
   ~target_margin~, ~is_hidden~, ~hide_timer_id~.
 - Two vectors, in row order: ~dock_items~ (the ~DockItem*~s the row is built
@@ -1055,7 +1055,7 @@ unsafe fn string_for(name: &CStr, module: Option<&CStr>, path: *const c_char,
 Then thin typed wrappers: ~get_autohide_config_for~, ~get_position_config_for~,
 ~get_theme_config_for~, ~get_monitor_config_for~, ~get_icon_size_config_for~,
 ~get_track_windows_config_for~, ~get_show_when_clear_config_for~,
-~get_hover_animate_config_for~, ~get_repl_config_for~, and
+~get_hover_style_config_for~, ~get_repl_config_for~, and
 ~is_app_excluded(app_id, path)~.
 
 The key names, their defaults and their meanings are tabulated for users in

@@ -39,6 +39,7 @@ Once connected, you can evaluate Scheme expressions against the running
 scheme@(guile-user)> (use-modules (lambdock core))
 scheme@(guile-user)> (get-dock-theme) ;; -> 'vanilla
 scheme@(guile-user)> (set-dock-theme! 'nature)
+scheme@(guile-user)> (set-dock-hover-style! 'spotlight) ;; only the icon under the pointer
 scheme@(guile-user)> (apply-look! 'platinum) ;; theme + size + shelf, one call
 scheme@(guile-user)> (reload-dock!)
 #+end_example
