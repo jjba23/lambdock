@@ -16,7 +16,7 @@
 #
 
 Name:           lambdock
-Version:        2.4.1
+Version:        2.4.2
 Release:        0
 Summary:        Wayland desktop dock customizable with GNU Guile Scheme
 License:        MIT
@@ -93,6 +93,8 @@ cargo test --offline --locked -- \
 %{_datadir}/guile/site/3.0/lambdock
 
 %changelog
+* Mon Dec 14 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.4.2
+- Two settings described one hover, and one of them could lie: a settings file that named `dock-hover-style 'none` left `dock-hover-animate?` answering `#t`, so the dock drew no magnification while its own getter said it magnified. The loader folds the pair into one answer now -- a dock whose style is `'none` reports `#f` -- and keeps the curve beside it, so switching the magnification off and on again returns the style the file named instead of falling back to the fisheye. The Preferences dropdown and the settings file were given the tests they were missing: the four symbols in the order the window reads and writes them, the dock's default as the first row (an unknown name is the animation the dock draws, not a still row), one control per setting, no symbol offered by two rows, and a pointer swept across an eight-icon row asserting that none of the three curves spreads it wider than the room the surface reserved for a hover.
 * Mon Dec 14 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.4.1
 - A page for the hover. The guide now has a Hover magnification section: what `dock-hover-style`'s four answers look like, which one to pick, that a look turns the magnification on or off but never chooses the curve, that an item can opt out with `#:hover-animate? #f`, and that reduced motion wins. The configuration page gained a section with the four values and the REPL calls, and the REPL, theming, internals, comparison-table, vision and developer pages name the style where they used to name only the fish-eye. Three long-standing defects went with the edit: a Wikipedia link and two comparison-table cells a bulk rewrite had left as "the shelf look", and a developer-guide reference to a reader function the previous release replaced.
 * Mon Dec 14 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.4.0
