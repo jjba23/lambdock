@@ -283,7 +283,12 @@ number keeps the dock around longer for a pointer that only brushed past.
 default bell over the icons around the pointer), 'spotlight (only the icon under
 it) or 'swell (a whole block of the row).  'none is the same as
 `hover-animate? #f`, and either one stops the dock magnifying."
-  (let ((cfg (make-dock-config position
+  ;; The two settings describe one behaviour, so the record carries the answer
+  ;; rather than the two halves of it: a dock whose style is 'none does not
+  ;; magnify and says so, whatever the boolean was left at.
+  (let* ((style (normalize-hover-style hover-style))
+         (magnify? (and hover-animate? (not (eq? style 'none))))
+         (cfg (make-dock-config position
                                icon-size
                                item-spacing
                                capsule-padding
@@ -296,8 +301,8 @@ it) or 'swell (a whole block of the row).  'none is the same as
                                exclude-apps
                                enable-repl?
                                repl-socket-path
-                               hover-animate?
-                               (normalize-hover-style hover-style)
+                               magnify?
+                               style
                                track-windows?
                                mode
                                show-window-titles?

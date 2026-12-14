@@ -159,8 +159,10 @@ pointer arrives.
 #+end_src
 
 - ~dock-hover-animate? #f~ still means "no magnification", and it is the same as
-  ~dock-hover-style 'none~.  The Preferences window's *Hover magnification*
-  dropdown edits the style, and turns the magnification back on with it.
+  ~dock-hover-style 'none~; the dock keeps the curve across the off switch, so
+  turning the magnification back on returns the style it had.  The Preferences
+  window's *Hover magnification* dropdown edits that one setting, and its *None*
+  row is the off switch.
 - A *look* decides whether the icons magnify, never which curve: apply a shelf
   look to a dock whose style is ~'swell~ and it swells.  That is why every
   taskbar look turns the magnification off and every shelf look turns it on (see

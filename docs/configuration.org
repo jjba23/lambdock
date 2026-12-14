@@ -239,7 +239,9 @@ for all of them.
   to the edge of the influence: a block of the row grows at once.
 - ~'none~ -- no magnification.  The long-standing
   ~(define dock-hover-animate? #f)~ says the same thing, and a dock is allowed to
-  use either; the magnification happens when both agree on it.
+  use either: the two are folded into one answer when the file is loaded, so a
+  dock that names ~'none~ reports ~(get-dock-hover-animate?)~ as ~#f~, and
+  turning that boolean back on returns the curve the file named.
 
 An unknown name is the fisheye rather than a still row, so a typo in a settings
 file shows the dock's own animation.

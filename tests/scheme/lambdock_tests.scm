@@ -199,6 +199,10 @@
 (load-dock-config! %hover-style-file)
 (check-equal "dock-hover-animate? #f still turns the magnification off"
              'none (get-dock-hover-style %hover-style-file))
+(write-file %hover-style-file "(define hover-style 'swell)\n")
+(load-dock-config! %hover-style-file)
+(check-equal "the loader takes the unprefixed spelling too"
+             'swell (get-dock-hover-style %hover-style-file))
 
 (define %cfg-path (tmp-path "dock/settings.scm"))
 (configure-dock! #:config-path %cfg-path
@@ -337,6 +341,26 @@
 (set-dock-hover-style! 'fisheye %cfg-path)
 (check-equal "naming a curve turns the magnification back on"
              #t (get-dock-hover-animate? %cfg-path))
+
+;; The two spellings of "off" are one answer in the record, so a settings file
+;; that names the style says the same thing to the loader, the Preferences window
+;; and the dock itself.
+(define %hover-none-cfg (tmp-path "hover-none.scm"))
+(configure-dock! #:config-path %hover-none-cfg #:hover-style 'none)
+(check-equal "a 'none style is a dock that does not magnify"
+             #f (get-dock-hover-animate? %hover-none-cfg))
+(check-equal "and it reports no animation"
+             'none (get-dock-hover-style %hover-none-cfg))
+
+;; The boolean stops the magnification without forgetting the curve, so switching
+;; it back on is not "back to the fisheye".
+(set-dock-hover-style! 'swell %cfg-path)
+(set-dock-hover-animate! #f %cfg-path)
+(check-equal "the boolean off switch reports no animation"
+             'none (get-dock-hover-style %cfg-path))
+(set-dock-hover-animate! #t %cfg-path)
+(check-equal "turning it back on returns the curve the dock had"
+             'swell (get-dock-hover-style %cfg-path))
 
 (set-dock-track-windows! #f %cfg-path)
 (check-equal "set-dock-track-windows! updates the targeted config"
@@ -1365,16 +1389,23 @@
 (check-not "the plain taskbar does not magnify either"
            (look-setting 'plain-taskbar 'hover-animate?))
 
-;; ...and apply-look! sets and clears it, so switching families switches manners.
+;; ...and apply-look! sets and clears it, so switching families switches manners
+;; without forgetting the curve the dock is drawn with.
 (define %look-magnify-cfg (tmp-path "look-magnify.scm"))
-(write-file %look-magnify-cfg "(define dock-hover-animate? #t)\n")
+(write-file %look-magnify-cfg "(define dock-hover-animate? #t)
+(define dock-hover-style 'swell)
+")
 (load-dock-config! %look-magnify-cfg)
 (apply-look! 'island %look-magnify-cfg)
-(check-equal "a taskbar look turns the fisheye off"
+(check-equal "a taskbar look turns the magnification off"
              #f (get-dock-hover-animate? %look-magnify-cfg))
+(check-equal "and the dock reports no animation"
+             'none (get-dock-hover-style %look-magnify-cfg))
 (apply-look! 'glass %look-magnify-cfg)
-(check-equal "a the shelf look look turns the fisheye back on"
+(check-equal "a shelf look turns the magnification back on"
              #t (get-dock-hover-animate? %look-magnify-cfg))
+(check-equal "with the curve the settings file named"
+             'swell (get-dock-hover-style %look-magnify-cfg))
 
 ;; What the file says itself beats the recipe.
 (define %look-override-cfg (tmp-path "look-override.scm"))
@@ -1581,11 +1612,19 @@
 (check-equal "the exported text loads back to the same hover animation"
              'fisheye (get-dock-hover-style %export-file))
 
-;; A style picked at runtime is what the export writes back.
+;; A style picked at runtime is what the export writes back, and the file it
+;; writes loads back as the same dock.
 (set-dock-hover-style! 'swell %export-cfg)
 (check-matches "the export writes the hover animation the dock is drawing"
                "\\(define dock-hover-style 'swell\\)"
                (dock-settings-scm %export-cfg))
+(define %hover-export-file (tmp-path "export/hover.scm"))
+(write-file %hover-export-file (dock-settings-scm %export-cfg))
+(load-dock-config! %hover-export-file)
+(check-equal "the exported swell loads back as a swell"
+             'swell (get-dock-hover-style %hover-export-file))
+(check-equal "and the exported dock magnifies"
+             #t (get-dock-hover-animate? %hover-export-file))
 
 ;; Writing it out: an explicit target, then the state directory by default.
 (define %export-target (tmp-path "export/captured.scm"))
