@@ -156,6 +156,7 @@ settings file, can have GUI edits for the session but nowhere to keep them."
     (dock-autohide-delay . set-dock-autohide-delay!)
     (dock-show-when-clear? . set-dock-show-when-clear!)
     (dock-hover-animate? . set-dock-hover-animate!)
+    (dock-hover-style . set-dock-hover-style!)
     (dock-track-windows? . set-dock-track-windows!)
     (dock-show-window-titles? . set-dock-show-window-titles!)
     (dock-position . set-dock-position!)
@@ -189,13 +190,22 @@ setter triggers `(reload-dock!)', and a reload re-reads this override file on to
 of the settings file. Saving afterwards would therefore have the running dock
 apply the value from *before* the edit, and the edit itself would only be picked
 up when the next one arrived."
-  (let ((setter-name (assq-ref %preference-setters key)))
-    (when setter-name
-      (let ((setter (module-ref (resolve-module '(lambdock state))
-                                setter-name
-                                #f)))
-        (if (procedure? setter)
-          (begin
-            (save-dock-preference! config-path key value)
-            (setter value config-path))
-          (log-warn "Preferences" "Unknown preference setter ~a" setter-name))))))
+    (let ((setter-name (assq-ref %preference-setters key)))
+      (when setter-name
+        (let ((setter (module-ref (resolve-module '(lambdock state))
+                                  setter-name
+                                  #f)))
+          (if (procedure? setter)
+            (begin
+              (save-dock-preference! config-path key value)
+              ;; The hover animation is two settings that answer as one, so the
+              ;; dropdown remembers both: picking a curve turns the magnification
+              ;; on and picking 'none turns it off.  Saving the style alone would
+              ;; leave a settings file's `dock-hover-animate? #f` winning on the
+              ;; next load, and the dock staying still while the window says which
+              ;; curve it is using.
+              (when (eq? key 'dock-hover-style)
+                (save-dock-preference! config-path 'dock-hover-animate?
+                                       (not (eq? value 'none))))
+              (setter value config-path))
+            (log-warn "Preferences" "Unknown preference setter ~a" setter-name))))))

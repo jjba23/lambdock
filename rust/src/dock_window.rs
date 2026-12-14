@@ -27,9 +27,9 @@ use crate::core::dock_dims::{
     lambdock_dock_dims_compute, DockDims, FISHEYE_MAX_SCALE, FISHEYE_RADIUS_PX,
 };
 use crate::core::dock_motion::{
-    lambdock_dock_needs_full_input, lambdock_fisheye_scale, lambdock_hide_margin,
-    lambdock_hover_input_rect, lambdock_points_differ, lambdock_scaled_size, lambdock_settling,
-    lambdock_size_step, lambdock_slide_position, lambdock_slide_progress,
+    lambdock_dock_needs_full_input, lambdock_hide_margin, lambdock_hover_input_rect,
+    lambdock_hover_scale, lambdock_points_differ, lambdock_scaled_size, lambdock_settling,
+    lambdock_size_step, lambdock_slide_position, lambdock_slide_progress, HoverStyle,
 };
 use crate::core::render_stats::{
     lambdock_stats_add, lambdock_stats_bump, GEOMETRY_REFRESHES, HOVER_FRAMES, HOVER_SKIPS, HOVER_US,
@@ -1804,6 +1804,9 @@ struct FisheyeFrame<'a> {
     base_size_px: c_int,
     radius_px: f64,
     max_scale: f64,
+    /// The curve this dock grows its icons with: the pointer moves the same way
+    /// for all of them, only the shape of the hump changes.
+    style: HoverStyle,
     /// The step this frame's layout sizes are coarsened to, from the pointer's
     /// speed: see [`fisheye_layout_step`].
     layout_step: c_int,
@@ -1863,7 +1866,12 @@ impl FisheyeFrame<'_> {
             return;
         };
         let centre = f64::from(centre);
-        let scale = lambdock_fisheye_scale(self.pointer_axis - centre, self.radius_px, self.max_scale);
+        let scale = lambdock_hover_scale(
+            self.pointer_axis - centre,
+            self.radius_px,
+            self.max_scale,
+            self.style,
+        );
         let target_px = lambdock_scaled_size(self.base_size_px, scale);
 
         // The paint follows the pointer continuously (below); only the layout
@@ -2026,6 +2034,7 @@ pub unsafe fn dock_apply_hover_at(dock: &mut LambdockState, x: f64, y: f64) {
         base_size_px: dock_icon_size(dock),
         radius_px: FISHEYE_RADIUS_PX,
         max_scale: FISHEYE_MAX_SCALE,
+        style: dock.hover_style,
         layout_step: fisheye_layout_step(travel_px),
         centres: &dock.item_centres,
         horizontal,

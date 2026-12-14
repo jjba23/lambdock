@@ -117,6 +117,8 @@
              'dock (get-dock-mode))
 (check-equal "fallback config does not show window titles"
              #f (get-dock-show-window-titles?))
+(check-equal "fallback config magnifies with the fisheye"
+             'fisheye (get-dock-hover-style))
 
 ;; =============================================================================
 ;; (lambdock loader) — config path resolution
@@ -185,6 +187,18 @@
 ;; =============================================================================
 ;; (lambdock state) — configure-dock! getters and setters
 ;; =============================================================================
+
+;; A settings file names the hover animation like any other setting, and the old
+;; boolean still turns the magnification off on its own.
+(define %hover-style-file (tmp-path "hover-style.scm"))
+(write-file %hover-style-file "(define dock-hover-style 'spotlight)\n")
+(load-dock-config! %hover-style-file)
+(check-equal "the loader reads dock-hover-style"
+             'spotlight (get-dock-hover-style %hover-style-file))
+(write-file %hover-style-file "(define dock-hover-animate? #f)\n")
+(load-dock-config! %hover-style-file)
+(check-equal "dock-hover-animate? #f still turns the magnification off"
+             'none (get-dock-hover-style %hover-style-file))
 
 (define %cfg-path (tmp-path "dock/settings.scm"))
 (configure-dock! #:config-path %cfg-path
@@ -301,6 +315,27 @@
 
 (set-dock-hover-animate! #t %cfg-path)
 (check-equal "set-dock-hover-animate! updates the targeted config"
+             #t (get-dock-hover-animate? %cfg-path))
+
+;; The hover is one setting with four answers: three curves and the off switch.
+(check-equal "the default hover animation is the fisheye"
+             'fisheye (get-dock-hover-style %cfg-path))
+(set-dock-hover-style! 'spotlight %cfg-path)
+(check-equal "set-dock-hover-style! updates the targeted config"
+             'spotlight (get-dock-hover-style %cfg-path))
+(set-dock-hover-style! 'swell %cfg-path)
+(check-equal "a dock can swell a whole block of its row"
+             'swell (get-dock-hover-style %cfg-path))
+(set-dock-hover-style! 'bounce %cfg-path)
+(check-equal "an unknown hover animation falls back to the fisheye"
+             'fisheye (get-dock-hover-style %cfg-path))
+(set-dock-hover-style! 'none %cfg-path)
+(check-equal "'none turns the magnification off"
+             #f (get-dock-hover-animate? %cfg-path))
+(check-equal "a still dock reports no hover animation"
+             'none (get-dock-hover-style %cfg-path))
+(set-dock-hover-style! 'fisheye %cfg-path)
+(check-equal "naming a curve turns the magnification back on"
              #t (get-dock-hover-animate? %cfg-path))
 
 (set-dock-track-windows! #f %cfg-path)
@@ -1070,6 +1105,24 @@
 (check-equal "reset restores the settings file theme"
              'vanilla (get-dock-theme %prefs-cfg))
 
+;; The hover animation is one setting with two keys, and a GUI edit has to beat
+;; both halves of the settings file, not just the one the dropdown names.
+(define %hover-prefs-cfg (tmp-path "hover-prefs.scm"))
+(write-file %hover-prefs-cfg "(define dock-hover-animate? #f)\n")
+(load-dock-config! %hover-prefs-cfg)
+(check-equal "a settings file can turn the magnification off"
+             'none (get-dock-hover-style %hover-prefs-cfg))
+(set-dock-preference! 'dock-hover-style 'swell %hover-prefs-cfg)
+(check-equal "picking a style in Preferences magnifies again"
+             'swell (get-dock-hover-style %hover-prefs-cfg))
+(load-dock-config! %hover-prefs-cfg)
+(check-equal "the style edit survives the reload that used to undo it"
+             'swell (get-dock-hover-style %hover-prefs-cfg))
+(set-dock-preference! 'dock-hover-style 'none %hover-prefs-cfg)
+(load-dock-config! %hover-prefs-cfg)
+(check-equal "picking None from the dropdown is remembered too"
+             'none (get-dock-hover-style %hover-prefs-cfg))
+
 ;; =============================================================================
 ;; (lambdock looks) — whole-dock recipes
 ;; =============================================================================
@@ -1497,6 +1550,8 @@
                "\\(define dock-theme 'frost\\)" %export-text)
 (check-matches "the export writes the sizes"
                "\\(define dock-icon-size 64\\)" %export-text)
+(check-matches "the export writes the hover animation"
+               "\\(define dock-hover-style 'fisheye\\)" %export-text)
 (check-matches "the export writes an app launcher"
                "\\(app-item #:name \"Terminal\" #:icon \"Alacritty\" #:exec \"alacritty\"\\)"
                %export-text)
@@ -1523,6 +1578,14 @@
              #t (get-dock-auto-hide? %export-file))
 (check-equal "the exported text loads back to the same auto-hide delay"
              275 (get-dock-autohide-delay %export-file))
+(check-equal "the exported text loads back to the same hover animation"
+             'fisheye (get-dock-hover-style %export-file))
+
+;; A style picked at runtime is what the export writes back.
+(set-dock-hover-style! 'swell %export-cfg)
+(check-matches "the export writes the hover animation the dock is drawing"
+               "\\(define dock-hover-style 'swell\\)"
+               (dock-settings-scm %export-cfg))
 
 ;; Writing it out: an explicit target, then the state directory by default.
 (define %export-target (tmp-path "export/captured.scm"))

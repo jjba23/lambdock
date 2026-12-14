@@ -36,6 +36,7 @@
             get-dock-repl-socket-path
             get-dock-show-when-clear?
             get-dock-hover-animate?
+            get-dock-hover-style
             get-dock-track-windows?
             get-dock-mode
             get-dock-show-window-titles?
@@ -67,6 +68,7 @@
             set-dock-show-when-clear!
             set-dock-monitor!
             set-dock-hover-animate!
+            set-dock-hover-style!
             set-dock-track-windows!
             set-dock-mode!
             set-dock-show-window-titles!
@@ -107,6 +109,7 @@
                     enable-repl?
                     repl-socket-path
                     hover-animate?
+                    hover-style
                     track-windows?
                     mode
                     show-window-titles?
@@ -144,6 +147,7 @@
   (repl-socket-path dock-config-repl-socket-path
                     set-dock-config-repl-socket-path!)
   (hover-animate? dock-config-hover-animate? set-dock-config-hover-animate?!)
+  (hover-style dock-config-hover-style set-dock-config-hover-style!)
   (track-windows? dock-config-track-windows? set-dock-config-track-windows?!)
   (mode dock-config-mode set-dock-config-mode!)
   (show-window-titles? dock-config-show-window-titles?
@@ -196,6 +200,7 @@
                     "/tmp/lambdock-repl.sock"
                     #t
                     #t
+                    'fisheye ; hover-style (the magnification curve on hover)
                     'dock
                     #f
                     0 ; shelf-tilt (degrees)
@@ -225,6 +230,13 @@ and 'left otherwise. The launchpad has exactly two sides to put it on, so
 anything else (an old symbol, a typo, a string) is the documented default."
   (if (eq? value 'right) 'right 'left))
 
+(define (normalize-hover-style value)
+  "Returns the hover animation VALUE names, or 'fisheye for anything else.
+
+Three curves magnify and 'none is the off switch: a name the dock has never heard
+of is the fisheye, which is the animation the dock has always drawn."
+  (if (memq value '(fisheye spotlight swell none)) value 'fisheye))
+
 ;; === FILE: state.scm (Excerpt: configure-dock!) ===
 (define* (configure-dock! #:key (config-path 'default)
                           (position 'bottom)
@@ -241,6 +253,7 @@ anything else (an old symbol, a typo, a string) is the documented default."
                           (enable-repl? #f)
                           (repl-socket-path "/tmp/lambdock-repl.sock")
                           (hover-animate? #t)
+                          (hover-style 'fisheye)
                           (track-windows? #t)
                           (mode 'dock)
                           (show-window-titles? #f)
@@ -264,7 +277,12 @@ anything else (an old symbol, a typo, a string) is the documented default."
 
 `autohide-delay` is how long, in milliseconds, the pointer has to be away (or a
 menu closed) before the dock slides out: 0 is as soon as it can, and a bigger
-number keeps the dock around longer for a pointer that only brushed past."
+number keeps the dock around longer for a pointer that only brushed past.
+
+`hover-style` is the curve the icons grow with under the pointer: 'fisheye (the
+default bell over the icons around the pointer), 'spotlight (only the icon under
+it) or 'swell (a whole block of the row).  'none is the same as
+`hover-animate? #f`, and either one stops the dock magnifying."
   (let ((cfg (make-dock-config position
                                icon-size
                                item-spacing
@@ -279,6 +297,7 @@ number keeps the dock around longer for a pointer that only brushed past."
                                enable-repl?
                                repl-socket-path
                                hover-animate?
+                               (normalize-hover-style hover-style)
                                track-windows?
                                mode
                                show-window-titles?
@@ -491,6 +510,16 @@ out. 0 hides it as soon as the pointer is gone."
                                 (car args)))))
     (dock-config-hover-animate? cfg)))
 
+(define (get-dock-hover-style . args)
+  "Returns the curve the dock grows its icons with on hover: 'fisheye (the
+default), 'spotlight, 'swell, or 'none when nothing magnifies."
+  (let ((cfg (get-dock-config (if (null? args)
+                                'default
+                                (car args)))))
+    (if (dock-config-hover-animate? cfg)
+      (normalize-hover-style (dock-config-hover-style cfg))
+      'none)))
+
 (define (get-dock-track-windows? . args)
   (let ((cfg (get-dock-config (if (null? args)
                                 'default
@@ -685,6 +714,20 @@ close button sits on."
 (define (set-dock-hover-animate! val . args)
   (apply-to-targets (lambda (cfg)
                       (set-dock-config-hover-animate?! cfg val)) args))
+
+(define (set-dock-hover-style! val . args)
+  "Sets the curve the dock grows its icons with on hover.
+
+STYLE is 'fisheye (the default), 'spotlight or 'swell, and 'none stops the
+magnification.  The two settings that describe a hover are kept in step here, so
+`dock-hover-animate?` answers for the style rather than disagreeing with it."
+  (let ((style (normalize-hover-style val)))
+    (apply-to-targets (lambda (cfg)
+                        (set-dock-config-hover-style! cfg style)
+                        (set-dock-config-hover-animate?! cfg
+                                                        (not (eq? style
+                                                                   'none))))
+                      args)))
 
 (define (set-dock-track-windows! val . args)
   (apply-to-targets (lambda (cfg)
@@ -1001,6 +1044,8 @@ rather than the resolved copies of another dock's items."
                (if (dock-config-show-when-clear? cfg) "#t" "#f"))
        (format #t "(define dock-hover-animate? ~a)~%"
                (if (dock-config-hover-animate? cfg) "#t" "#f"))
+       (format #t "(define dock-hover-style ~a)~%"
+               (settings-value (dock-config-hover-style cfg)))
        (format #t "(define dock-track-windows? ~a)~%"
                (if (dock-config-track-windows? cfg) "#t" "#f"))
        (format #t "(define dock-show-window-titles? ~a)~%"

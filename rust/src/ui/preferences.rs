@@ -40,7 +40,7 @@ use std::rc::Rc;
 
 use crate::bridge::{
     dock_layout_add_preset_item, get_autohide_config_for, get_autohide_delay_config_for,
-    get_capsule_padding_config_for, get_hover_animate_config_for, get_icon_size_config_for,
+    get_capsule_padding_config_for, get_hover_style_config_for, get_icon_size_config_for,
     get_item_spacing_config_for, get_launchpad_blur_config_for,
     get_launchpad_close_on_right_config_for, get_launchpad_columns_config_for,
     get_launchpad_icon_size_config_for, get_position_config_for, get_reduce_motion_config_for,
@@ -319,6 +319,17 @@ unsafe fn read_mode_choice(path: *const c_char) -> c_uint {
     c_uint::from(get_taskbar_config_for(path) != 0)
 }
 
+/// The hover animation, and with it whether the dock magnifies at all: `none` is
+/// the off switch, so this one row says what the old switch said and more.
+unsafe fn read_hover_style_choice(path: *const c_char) -> c_uint {
+    let style = get_hover_style_config_for(path);
+    // `get_hover_style_config_for` is `(transfer full)`: read it, then let it go.
+    let symbol = crate::cstr::text(style);
+    crate::glib::g_free(style.cast());
+
+    choice_index_of(HOVER_STYLE_CHOICES, symbol.as_deref())
+}
+
 unsafe fn read_launchpad_close_side_choice(path: *const c_char) -> c_uint {
     c_uint::from(get_launchpad_close_on_right_config_for(path) != 0)
 }
@@ -449,6 +460,25 @@ const MODE_CHOICES: &[Choice] = &[
     },
 ];
 
+const HOVER_STYLE_CHOICES: &[Choice] = &[
+    Choice {
+        label: c"Fish eye",
+        symbol: "fisheye",
+    },
+    Choice {
+        label: c"Spotlight",
+        symbol: "spotlight",
+    },
+    Choice {
+        label: c"Swell",
+        symbol: "swell",
+    },
+    Choice {
+        label: c"None",
+        symbol: "none",
+    },
+];
+
 const LAUNCHPAD_CLOSE_SIDE_CHOICES: &[Choice] = &[
     Choice {
         label: c"Left",
@@ -519,12 +549,6 @@ const BEHAVIOUR_SWITCHES: &[SwitchSpec] = &[
         read: get_show_when_clear_config_for,
     },
     SwitchSpec {
-        key: "dock-hover-animate?",
-        title: c"Hover magnification",
-        subtitle: c"Grow the icon under the pointer.",
-        read: get_hover_animate_config_for,
-    },
-    SwitchSpec {
         key: "dock-track-windows?",
         title: c"Track windows",
         subtitle: c"Show running indicators and window menus.",
@@ -538,13 +562,22 @@ const BEHAVIOUR_SWITCHES: &[SwitchSpec] = &[
     },
 ];
 
-const BEHAVIOUR_CHOICES: &[ChoiceSpec] = &[ChoiceSpec {
-    key: "dock-mode",
-    title: c"Window mode",
-    subtitle: c"A floating dock or a full-width taskbar.",
-    choices: MODE_CHOICES,
-    read: read_mode_choice,
-}];
+const BEHAVIOUR_CHOICES: &[ChoiceSpec] = &[
+    ChoiceSpec {
+        key: "dock-hover-style",
+        title: c"Hover magnification",
+        subtitle: c"How the icons grow under the pointer. \"None\" keeps them still.",
+        choices: HOVER_STYLE_CHOICES,
+        read: read_hover_style_choice,
+    },
+    ChoiceSpec {
+        key: "dock-mode",
+        title: c"Window mode",
+        subtitle: c"A floating dock or a full-width taskbar.",
+        choices: MODE_CHOICES,
+        read: read_mode_choice,
+    },
+];
 
 /// The one number in the behaviour section: how eager auto-hide is.
 const BEHAVIOUR_SCALES: &[ScaleSpec] = &[ScaleSpec {

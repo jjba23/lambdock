@@ -17,6 +17,7 @@
 //! text and the item list is a `GList` the dock mutates in place.
 
 use crate::core::config_values::ShelfParams;
+use crate::core::dock_motion::HoverStyle;
 use gtk4::gdk;
 use std::os::raw::{c_char, c_int, c_uint, c_ulong, c_void};
 
@@ -40,6 +41,9 @@ pub struct LambdockState {
     pub show_when_clear: c_int,
     pub track_windows: c_int,
     pub hover_animate: c_int,
+    /// The curve a hover grows the icons with; `HoverStyle::None` is the same
+    /// answer as `hover_animate == 0`, which is what the rest of the dock gates on.
+    pub hover_style: HoverStyle,
     pub reduce_motion: c_int,
     pub taskbar: c_int,
     pub show_window_titles: c_int,

@@ -378,7 +378,7 @@ One item puts the desktop trash on the dock:
 |---------------------+------------------+------------------------------------------------|
 | ~#:name~            | ~"Trash"~        | Header, tooltip and menu title.                |
 | ~#:icon~            | ~"user-trash"~   | Artwork shown while the trash is empty.        |
-| ~#:hover-animate?~  | ~#t~             | Whether the fisheye magnification applies.     |
+| ~#:hover-animate?~  | ~#t~             | Whether this item takes part in the hover animation (~dock-hover-style~). |
 
 The icon follows the trash: the configured icon while it is empty, and the icon
 theme's ~user-trash-full~ (or ~user-trash-full-symbolic~, when the configured

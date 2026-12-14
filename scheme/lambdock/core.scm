@@ -86,6 +86,7 @@
                get-dock-enable-repl?
                get-dock-repl-socket-path
                get-dock-hover-animate?
+               get-dock-hover-style
                get-dock-track-windows?
                get-dock-mode
                get-dock-show-window-titles?
@@ -117,6 +118,7 @@
                set-dock-show-when-clear!
                set-dock-monitor!
                set-dock-hover-animate!
+               set-dock-hover-style!
                set-dock-track-windows!
                set-dock-mode!
                set-dock-show-window-titles!
@@ -266,6 +268,8 @@ keeps its default (the plain flat dock)."
                                                           "/tmp/lambdock-repl.sock")
                                   #:hover-animate? (cfg 'dock-hover-animate?
                                                         'hover-animate? #t)
+                                  #:hover-style (cfg 'dock-hover-style
+                                                     'hover-style 'fisheye)
                                   #:track-windows? (cfg 'dock-track-windows?
                                                         'track-windows? #t)
                                   #:mode (cfg 'dock-mode

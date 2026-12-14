@@ -16,6 +16,8 @@
 use std::ffi::CStr;
 use std::os::raw::{c_char, c_int};
 
+use crate::core::dock_motion::HoverStyle;
+
 // ---------------------------------------------------------------------------
 // The limits, repeated from the headers.
 //
@@ -382,6 +384,24 @@ pub unsafe fn lambdock_launchpad_close_on_right(side: *const c_char) -> c_int {
     eq_ascii(side, "right") as c_int
 }
 
+/// The hover animation a dock that never configured one draws, and the name such
+/// a dock reports back.
+pub const HOVER_STYLE_DEFAULT_NAME: &str = "fisheye";
+
+/// The hover animation @name asks for.
+///
+/// A name the dock does not know is the fisheye: it is what the dock has always
+/// drawn, so a typo in a settings file shows the dock's own animation instead of
+/// a still row.
+pub fn lambdock_hover_style_from_name(name: Option<&str>) -> HoverStyle {
+    match name {
+        Some(name) if name.eq_ignore_ascii_case("none") => HoverStyle::None,
+        Some(name) if name.eq_ignore_ascii_case("spotlight") => HoverStyle::Spotlight,
+        Some(name) if name.eq_ignore_ascii_case("swell") => HoverStyle::Swell,
+        _ => HoverStyle::Fisheye,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -704,5 +724,32 @@ mod tests {
         assert!(!close_on_right(Some("")));
         assert!(!close_on_right(None));
         assert!(!close_on_right(Some("sideways")));
+    }
+
+    #[test]
+    fn the_three_hover_styles_are_named_by_the_settings_file() {
+        assert_eq!(lambdock_hover_style_from_name(Some("fisheye")), HoverStyle::Fisheye);
+        assert_eq!(
+            lambdock_hover_style_from_name(Some("SPOTLIGHT")),
+            HoverStyle::Spotlight
+        );
+        assert_eq!(lambdock_hover_style_from_name(Some("swell")), HoverStyle::Swell);
+        assert_eq!(lambdock_hover_style_from_name(Some("none")), HoverStyle::None);
+    }
+
+    #[test]
+    fn a_missing_or_unknown_hover_style_is_the_fisheye() {
+        // The default is the dock's own animation, so a settings file that says
+        // nothing -- or says something no dock knows -- still magnifies.
+        assert_eq!(lambdock_hover_style_from_name(None), HoverStyle::Fisheye);
+        assert_eq!(lambdock_hover_style_from_name(Some("")), HoverStyle::Fisheye);
+        assert_eq!(
+            lambdock_hover_style_from_name(Some("bounce")),
+            HoverStyle::Fisheye
+        );
+        assert_eq!(
+            lambdock_hover_style_from_name(Some(HOVER_STYLE_DEFAULT_NAME)),
+            HoverStyle::Fisheye
+        );
     }
 }

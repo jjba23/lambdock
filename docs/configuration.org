@@ -91,8 +91,13 @@ upgrading to newer ~lambdock~ versions. You can do this with
 (define dock-repl-socket-path
   "/tmp/lambdock-repl.sock")
 
-;; Whether to animate dock items when hovering on them with the mouse
+;; Whether to magnify dock items under the pointer at all
 (define dock-hover-animate? #t)
+
+;; The curve the icons grow with on hover: 'fisheye (a bell over the icons
+;; around the pointer), 'spotlight (only the pointer's icon) or 'swell (a whole
+;; block of the row).  'none stops the magnification, like #f above.
+(define dock-hover-style 'fisheye)
 
 ;; Whether to keep track of open apps and windows and show indicators and popovers
 (define dock-track-windows? #t)
@@ -166,7 +171,8 @@ nothing at all.
 | ~dock-autohide-delay~         | ~350~                        | Milliseconds the pointer must be away (or a menu closed) before it slides out; 0 hides at once, 3000 is the longest. |
 | ~dock-show-when-clear?~       | ~#t~                         | Keep the dock visible when no window is open.                                  |
 | ~dock-show-window-titles?~    | ~#f~                         | Show the focused window title next to running items (taskbar style).            |
-| ~dock-hover-animate?~         | ~#t~                         | Fish-eye magnification on hover.                                               |
+| ~dock-hover-animate?~         | ~#t~                         | Magnify the icons under the pointer on hover. ~#f~ is the same as ~dock-hover-style 'none~. |
+| ~dock-hover-style~            | ~'fisheye~                   | Which curve a hover uses: ~'fisheye~ (a bell over the icons around the pointer), ~'spotlight~ (only the pointer's icon), ~'swell~ (a whole block of the row) or ~'none~ to stop magnifying. |
 | ~dock-track-windows?~         | ~#t~                         | Track open apps/windows for indicators, focus and popovers.                     |
 | ~dock-exclude-apps~           | ~'()~                        | App IDs never to show in the dock (e.g. ~'("warp-taskbar")~).                   |
 | ~dock-enable-repl?~           | ~#f~                         | Serve a Unix socket REPL for live inspection and mutation.                      |
@@ -532,8 +538,8 @@ It covers the settings people reach for most often, grouped the way the settings
 file groups them:
 
 - *Behaviour*: auto-hide, how eager it is (the auto-hide delay), show when no
-  windows, hover magnification, window tracking, window titles, and dock vs
-  taskbar mode.
+  windows, hover magnification (which curve the icons grow with, or none),
+  window tracking, window titles, and dock vs taskbar mode.
 - *Dock items*: *Add an item* -- a trash can, a clock, or a RAM, CPU, CPU
   temperature, swap, load average, uptime or battery meter -- appended to the dock
   in one click.

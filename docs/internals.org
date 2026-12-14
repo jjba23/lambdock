@@ -334,9 +334,18 @@ transition to give a smooth showing and hiding to screen edge (within 250ms), an
 synchronizes with display refresh rates (60 Hz, 120 Hz, etc.) using
 =gtk_widget_add_tick_callback=.
 
-Also the fish-eye effect (~dock-hover-animate?~) uses a cosine bell curve scaling
-for smooth zooming and sizing: magnification peaks at 1.45x within a 140-pixel
-radius of the pointer, and each item can opt out with ~#:hover-animate? #f~.
+Also the hover magnification (~dock-hover-style~) scales the icons under the
+pointer, and which curve it uses is a setting: ~'fisheye~ (the default) is a
+cosine bell that peaks at 1.45x within a 140-pixel radius of the pointer, so the
+icons around the pointer swell together; ~'spotlight~ keeps the full 1.45x but
+falls off a quarter of that radius away, which is about one icon, so only the
+icon under the pointer grows and the row barely spreads; ~'swell~ holds the full
+1.45x out to half the radius and eases back to 1.0 at the edge, so a whole block
+of the row grows at once.  All three are the same magnifying, layout and painting
+work -- one transform per icon, one size request per layout step -- which is why
+they share the room the surface reserves for a hover, and ~'none~ (or
+~dock-hover-animate? #f~) skips it.  Each item can opt out with
+~#:hover-animate? #f~.
 
 Magnifying does not re-render the icons. Asking an icon theme for an icon is not
 free -- every new pixel size means a fresh lookup, decode and resample of the

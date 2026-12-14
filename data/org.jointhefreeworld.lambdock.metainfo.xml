@@ -78,6 +78,11 @@
   </screenshots>
 
   <releases>
+    <release version="2.4.0" date="2026-12-14">
+      <description>
+        <p>Hover magnification is three animations, and which one is a setting. <code>dock-hover-style</code> picks the curve the icons grow with under the pointer: <code>'fisheye</code> is the bell the dock has always drawn and stays the default, <code>'spotlight</code> grows only the icon under the pointer and leaves the ones beside it at rest, and <code>'swell</code> grows a whole block of the row before easing back. <code>'none</code>, like <code>dock-hover-animate? #f</code>, stops the magnification. The Preferences window's Hover magnification switch is a dropdown of the same four answers, <code>set-dock-hover-style!</code> changes a running dock from the REPL, <code>configure-dock!</code> takes <code>#:hover-style</code>, and the exported settings file writes back the style the dock is drawing. All three are the same transform-per-icon work, so a hover costs what it did and the room the surface reserves is room for any of them.</p>
+      </description>
+    </release>
     <release version="2.3.14" date="2026-11-30">
       <description>
         <p>Continuous integration: every pull request now runs the suite on Byggsteg.</p>

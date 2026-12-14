@@ -141,7 +141,10 @@ re-renders the SVG beside it.
   you set (~dock-autohide-delay~, 350 ms by default) so the dock hides as eagerly
   as you want it to.
 - *Fish-eye magnification.* Icons grow under the pointer as a function of
-  distance, per item or globally; the mapping is [[file:docs/theming.org][documented with the recipes]].
+  distance, per item or globally, and the curve is a setting: a fish-eye bell
+  (~dock-hover-style 'fisheye~, the default), a single-icon spotlight, or a swell
+  that grows a whole block of the row.  The numbers behind them are
+  [[file:docs/theming.org][documented with the recipes]].
 - *Dock scrolling.* A wheel over a crowded row scrolls it, so the item count is
   not bounded by the screen width.
 - *Dynamic widgets.* RAM, CPU, CPU temperature, swap, load average, uptime,

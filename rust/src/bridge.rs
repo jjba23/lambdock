@@ -16,14 +16,16 @@
 
 use crate::core::config_values::{
     lambdock_autohide_delay_sanitize, lambdock_capsule_padding_sanitize,
-    lambdock_dock_mode_is_taskbar, lambdock_edge_from_name, lambdock_icon_size_sanitize,
+    lambdock_dock_mode_is_taskbar, lambdock_edge_from_name, lambdock_hover_style_from_name,
+    lambdock_icon_size_sanitize,
     lambdock_item_spacing_sanitize,
     lambdock_launchpad_close_on_right, lambdock_launchpad_columns_sanitize,
     lambdock_launchpad_icon_size_sanitize, lambdock_shelf_params_default,
     lambdock_shelf_params_sanitize, ShelfParams, ShelfRawValues, AUTOHIDE_DELAY_DEFAULT_MS,
-    CAPSULE_PADDING_PX, DEFAULT_ICON_SIZE, ITEM_SPACING_PX, LAUNCHPAD_COLUMNS_AUTO,
-    LAUNCHPAD_ICON_SIZE,
+    CAPSULE_PADDING_PX, DEFAULT_ICON_SIZE, HOVER_STYLE_DEFAULT_NAME, ITEM_SPACING_PX,
+    LAUNCHPAD_COLUMNS_AUTO, LAUNCHPAD_ICON_SIZE,
 };
+use crate::core::dock_motion::HoverStyle;
 use crate::dock_item::{
     create_dock_item, create_dynamic_dock_item, create_launchpad_dock_item,
     create_separator_dock_item, create_stack_dock_item, create_trash_dock_item,
@@ -173,13 +175,20 @@ pub unsafe fn get_autohide_delay_config_for(config_path: *const c_char) -> c_int
     lambdock_autohide_delay_sanitize(raw)
 }
 
-/// Whether hovering animates the icons.
+/// The hover animation the dock draws: `fisheye`, `spotlight`, `swell` or
+/// `none`.
+///
+/// One setting answers for the whole hover: the style also says whether the dock
+/// magnifies at all, so `hover_animate` is derived from it rather than read
+/// separately and allowed to disagree.
 ///
 /// # Safety
 ///
 /// `config_path` must be null or a NUL-terminated string.
-pub unsafe fn get_hover_animate_config_for(config_path: *const c_char) -> c_int {
-    bool_for(c"get-dock-hover-animate?", config_path)
+pub unsafe fn get_hover_style_config_for(config_path: *const c_char) -> *mut c_char {
+    let default = crate::cstr::cstring(HOVER_STYLE_DEFAULT_NAME);
+
+    string_for(c"get-dock-hover-style", None, config_path, default.as_ptr())
 }
 
 /// The icon size, sanitised into the usable range.
@@ -1155,7 +1164,12 @@ pub unsafe fn dock_read_settings(state: &mut LambdockState) {
     state_ref.autohide_delay = get_autohide_delay_config_for(path);
     state_ref.track_windows = get_track_windows_config_for(path);
     state_ref.show_when_clear = get_show_when_clear_config_for(path);
-    state_ref.hover_animate = get_hover_animate_config_for(path);
+
+    let hover_style = get_hover_style_config_for(path);
+    state_ref.hover_style = lambdock_hover_style_from_name(crate::cstr::text(hover_style).as_deref());
+    g_free(hover_style.cast());
+    state_ref.hover_animate = c_int::from(state_ref.hover_style != HoverStyle::None);
+
     state_ref.reduce_motion = get_reduce_motion_config_for(path);
     state_ref.icon_size = get_icon_size_config_for(path);
     state_ref.item_spacing = get_item_spacing_config_for(path);

@@ -332,7 +332,7 @@ lambdock/
 │       │   ├── config_values.rs # Clamps/sanitisers + name→value rules
 │       │   ├── dock_click.rs  # What a left click does
 │       │   ├── dock_dims.rs   # Capsule/overlay/margin arithmetic
-│       │   ├── dock_motion.rs # Easing, slide, auto-hide margin, fisheye
+│       │   ├── dock_motion.rs # Easing, slide, auto-hide margin, hover curves
 │       │   ├── item_text.rs   # All item wording: labels, tooltips, gauges, plurals
 │       │   ├── poll_budget.rs # The poller budget
 │       │   ├── poof.rs        # The burst as particles
@@ -1390,7 +1390,7 @@ One row per module, in the order the layers stack. The layer numbers match
 | 1     | =core/config_values.rs=       | Clamps and sanitisers, name→value rules: icon size, spacing, shelf, edges        |
 | 1     | =core/dock_dims.rs=           | ~DockDims~ arithmetic: capsule, overlay and margins from plain values            |
 | 1     | =core/dock_click.rs=          | Click policy: launch, minimize, restore, list -- GTK-free                        |
-| 1     | =core/dock_motion.rs=         | Easing, slide, auto-hide margin, fisheye scaling                                 |
+| 1     | =core/dock_motion.rs=         | Easing, slide, auto-hide margin, the three hover curves                          |
 | 1     | =core/item_text.rs=           | All item wording: labels, tooltips, gauges, plurals                             |
 | 1     | =core/tracker_rules.rs=       | Window-tracking decisions: own app id, stale item, hide or reveal               |
 | 1     | =core/x11_rules.rs=           | EWMH decisions: which windows a dock lists, where it goes, its struts           |

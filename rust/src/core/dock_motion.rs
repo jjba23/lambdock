@@ -135,6 +135,82 @@ pub fn lambdock_fisheye_scale(distance_px: f64, radius_px: f64, max_scale: f64) 
     1.0 + (max_scale - 1.0) * factor
 }
 
+/// The hover animation the dock grows its icons with.
+///
+/// All three magnify the same way -- a scale painted through a transform, never a
+/// re-raster -- and differ only in the curve, so the choice costs nothing a frame
+/// was not already paying. None of them passes `max_scale`, which is what keeps
+/// the room the surface reserves for a hover room for every style.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum HoverStyle {
+    /// Nothing grows: `dock-hover-style` set to `none`.
+    None,
+    /// A cosine bell: the icon under the pointer and its neighbours swell
+    /// together. The dock's long-standing behaviour, and the default.
+    #[default]
+    Fisheye,
+    /// Only the icon under the pointer grows, with a falloff about one icon wide.
+    Spotlight,
+    /// Every icon within the influence grows to the full size, so a block of the
+    /// row swells and slides along as the pointer moves.
+    Swell,
+}
+
+/// The spotlight's reach, as a fraction of the influence: a quarter of 140 px is
+/// about one 48 px icon, so the pointed-at icon grows and its neighbours do not.
+const SPOTLIGHT_REACH_RATIO: f64 = 0.25;
+
+/// The fraction of the influence a swell holds at full size.
+const SWELL_PLATEAU_RATIO: f64 = 0.5;
+
+/// The scale `style` asks for at `distance_px` from the pointer.
+///
+/// Every curve peaks at `max_scale` under the pointer and eases back to 1.0, so a
+/// style is a shape rather than a strength: the reserved room, the layout stepping
+/// and the painted transform are the same for all of them.
+pub fn lambdock_hover_scale(
+    distance_px: f64,
+    radius_px: f64,
+    max_scale: f64,
+    style: HoverStyle,
+) -> f64 {
+    // A pointer or a setting that reports nonsense must not resize the row.
+    if !distance_px.is_finite() || max_scale <= 1.0 {
+        return 1.0;
+    }
+
+    match style {
+        HoverStyle::None => 1.0,
+        HoverStyle::Fisheye => lambdock_fisheye_scale(distance_px, radius_px, max_scale),
+        HoverStyle::Spotlight => {
+            let reach = radius_px * SPOTLIGHT_REACH_RATIO;
+            let distance = distance_px.abs();
+
+            if reach <= 0.0 || distance >= reach {
+                1.0
+            } else {
+                1.0 + (max_scale - 1.0) * (1.0 - distance / reach)
+            }
+        }
+        HoverStyle::Swell => {
+            let distance = distance_px.abs();
+
+            if radius_px <= 0.0 || distance >= radius_px {
+                return 1.0;
+            }
+
+            let plateau = radius_px * SWELL_PLATEAU_RATIO;
+            if distance <= plateau {
+                return max_scale;
+            }
+
+            let factor =
+                0.5 * (1.0 + (PI * (distance - plateau) / (radius_px - plateau)).cos());
+            1.0 + (max_scale - 1.0) * factor
+        }
+    }
+}
+
 /// `base_px * scale`, rounded to the nearest whole pixel.
 pub fn lambdock_scaled_size(base_px: c_int, scale: f64) -> c_int {
     (f64::from(base_px) * scale).round() as c_int
@@ -418,6 +494,109 @@ mod tests {
         let far = lambdock_fisheye_scale(120.0, 140.0, 1.45);
         assert!(near > middle);
         assert!(middle > far);
+    }
+
+    // ======================================================================
+    // The hover styles
+    // ======================================================================
+
+    const TEST_RADIUS: f64 = 140.0;
+    const TEST_MAX: f64 = 1.45;
+
+    /// The styles that actually draw a curve.
+    const MAGNIFYING: [HoverStyle; 3] =
+        [HoverStyle::Fisheye, HoverStyle::Spotlight, HoverStyle::Swell];
+
+    fn scale_at(distance_px: f64, style: HoverStyle) -> f64 {
+        lambdock_hover_scale(distance_px, TEST_RADIUS, TEST_MAX, style)
+    }
+
+    #[test]
+    fn every_style_peaks_under_the_pointer() {
+        for style in MAGNIFYING {
+            assert!((scale_at(0.0, style) - TEST_MAX).abs() < 1e-9, "{style:?}");
+        }
+    }
+
+    #[test]
+    fn the_fisheye_style_is_the_bell_the_dock_always_drew() {
+        // The default style is exactly the magnification this dock shipped, so a
+        // settings file that says nothing keeps the behaviour it had.
+        for distance in [0.0, 17.0, 70.0, 139.0, 140.0, 300.0] {
+            assert_eq!(
+                scale_at(distance, HoverStyle::Fisheye),
+                lambdock_fisheye_scale(distance, TEST_RADIUS, TEST_MAX)
+            );
+        }
+    }
+
+    #[test]
+    fn a_spotlight_leaves_the_neighbours_alone() {
+        // The reach is a quarter of the influence -- 35 px, less than one icon
+        // away, so the row hardly spreads -- while the fisheye is still growing
+        // the icon next door.
+        assert!(scale_at(30.0, HoverStyle::Spotlight) > 1.0);
+        assert_eq!(scale_at(35.0, HoverStyle::Spotlight), 1.0);
+        assert_eq!(scale_at(52.0, HoverStyle::Spotlight), 1.0);
+        assert!(scale_at(52.0, HoverStyle::Fisheye) > 1.0);
+    }
+
+    #[test]
+    fn a_swell_grows_a_whole_block_of_the_row() {
+        // Full size out to half the influence, then the bell's shoulder.
+        assert_eq!(scale_at(0.0, HoverStyle::Swell), TEST_MAX);
+        assert_eq!(scale_at(TEST_RADIUS / 2.0, HoverStyle::Swell), TEST_MAX);
+
+        let shoulder = scale_at(TEST_RADIUS * 0.75, HoverStyle::Swell);
+        assert!(shoulder > 1.0 && shoulder < TEST_MAX);
+
+        assert_eq!(scale_at(TEST_RADIUS, HoverStyle::Swell), 1.0);
+    }
+
+    #[test]
+    fn every_style_eases_down_with_distance() {
+        for style in MAGNIFYING {
+            let mut previous = scale_at(0.0, style);
+
+            for step in 1..=TEST_RADIUS as i32 {
+                let scale = scale_at(f64::from(step), style);
+
+                assert!(scale <= previous + 1e-12, "{style:?} grew at {step}");
+                assert!(scale >= 1.0, "{style:?} shrank at {step}");
+                previous = scale;
+            }
+
+            assert_eq!(previous, 1.0, "{style:?} never settled");
+        }
+    }
+
+    #[test]
+    fn no_style_magnifies_when_it_is_turned_off() {
+        // The off switch is a style, so every distance and every radius answers
+        // the same way.
+        assert_eq!(lambdock_hover_scale(0.0, TEST_RADIUS, TEST_MAX, HoverStyle::None), 1.0);
+        assert_eq!(lambdock_hover_scale(70.0, TEST_RADIUS, TEST_MAX, HoverStyle::None), 1.0);
+        assert_eq!(lambdock_hover_scale(0.0, 0.0, TEST_MAX, HoverStyle::None), 1.0);
+    }
+
+    #[test]
+    fn a_nonsense_distance_or_strength_grows_nothing() {
+        for style in MAGNIFYING {
+            assert_eq!(scale_at(f64::NAN, style), 1.0);
+            assert_eq!(scale_at(f64::INFINITY, style), 1.0);
+            // A dock that would shrink its icons, or grow them by nothing, rests:
+            // a scale below 1.0 is not something any style asks for.
+            assert_eq!(lambdock_hover_scale(0.0, TEST_RADIUS, 1.0, style), 1.0);
+            assert_eq!(lambdock_hover_scale(0.0, TEST_RADIUS, 0.5, style), 1.0);
+        }
+    }
+
+    #[test]
+    fn a_degenerate_influence_leaves_every_style_at_rest() {
+        for style in MAGNIFYING {
+            assert_eq!(lambdock_hover_scale(0.0, 0.0, TEST_MAX, style), 1.0);
+            assert_eq!(lambdock_hover_scale(0.0, -TEST_RADIUS, TEST_MAX, style), 1.0);
+        }
     }
 
     // ======================================================================
