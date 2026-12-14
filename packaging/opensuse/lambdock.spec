@@ -16,7 +16,7 @@
 #
 
 Name:           lambdock
-Version:        2.3.14
+Version:        2.4.0
 Release:        0
 Summary:        Wayland desktop dock customizable with GNU Guile Scheme
 License:        MIT
@@ -93,6 +93,8 @@ cargo test --offline --locked -- \
 %{_datadir}/guile/site/3.0/lambdock
 
 %changelog
+* Mon Dec 14 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.4.0
+- Hover magnification is three animations now, picked with `dock-hover-style`: `'fisheye` is the bell the dock has always drawn and stays the default, `'spotlight` grows only the icon under the pointer and leaves the ones beside it at rest, and `'swell` grows a whole block of the row before easing back. `'none`, like `dock-hover-animate? #f`, stops the magnification. The Preferences window's Hover magnification switch is a dropdown of the four answers, `set-dock-hover-style!` changes a running dock from the REPL, `configure-dock!` takes `#:hover-style`, and the exported settings file writes back the style the dock is drawing. Every style is the same transform-per-icon work, so a hover still costs what it did.
 * Fri Dec 11 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.14
 - Restore the accented letters, em dashes and emoji the previous release re-encoded as question marks; maak 1.6.11 reads and writes a file as UTF-8, so the next release keeps them.
 * Fri Dec 11 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.3.13
