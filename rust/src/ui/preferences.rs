@@ -1676,6 +1676,84 @@ mod tests {
         assert!(!values_differ(0.3, 0.3));
     }
 
+    /// The hover animation is one dropdown whose rows are the settings file's own
+    /// symbols: the dock's default first (an unknown symbol must not read as
+    /// "off"), then the two other curves, then the off switch.
+    #[test]
+    fn the_hover_animation_offers_exactly_the_settings_symbols() {
+        let symbols: Vec<&str> = HOVER_STYLE_CHOICES
+            .iter()
+            .map(|choice| choice.symbol)
+            .collect();
+
+        assert_eq!(symbols, ["fisheye", "spotlight", "swell", "none"]);
+        assert_eq!(
+            symbols[0],
+            crate::core::config_values::HOVER_STYLE_DEFAULT_NAME
+        );
+
+        // The stored symbol is the row that names it, at every row.
+        for (index, symbol) in symbols.iter().enumerate() {
+            assert_eq!(
+                choice_index_of(HOVER_STYLE_CHOICES, Some(symbol)),
+                index as u32,
+                "{symbol}"
+            );
+        }
+
+        // A settings file this build does not know, or none at all, reads as the
+        // first row -- the animation the dock draws for it.
+        assert_eq!(choice_index_of(HOVER_STYLE_CHOICES, Some("bounce")), 0);
+        assert_eq!(choice_index_of(HOVER_STYLE_CHOICES, None), 0);
+    }
+
+    /// The hover animation has one control: the switch that used to say "magnify
+    /// or not" and a dropdown for the same setting would disagree as soon as one
+    /// of them was used, and the dropdown's "None" is the off switch now.
+    #[test]
+    fn the_hover_animation_is_edited_in_one_place() {
+        let mut styles = 0;
+        let mut named = String::new();
+
+        for section in SECTIONS {
+            for spec in section.switches {
+                assert_ne!(spec.key, "dock-hover-animate?", "a switch is back");
+                assert_ne!(spec.key, "dock-hover-style", "a switch edits a symbol");
+            }
+            for spec in section.choices {
+                if spec.key == "dock-hover-style" {
+                    styles += 1;
+                    named = spec.title.to_string_lossy().into_owned();
+                }
+            }
+        }
+
+        assert_eq!(styles, 1, "the style is offered {styles} times");
+        // The title is the label the row has always had, so the catalogues keep
+        // translating it.
+        assert_eq!(named, "Hover magnification");
+    }
+
+    /// Every dropdown offers distinct symbols: a symbol offered twice would write
+    /// the wrong value on one of its rows.
+    #[test]
+    fn no_dropdown_offers_a_symbol_twice() {
+        for section in SECTIONS {
+            for spec in section.choices {
+                let mut symbols: Vec<&str> =
+                    spec.choices.iter().map(|choice| choice.symbol).collect();
+
+                assert!(!symbols.is_empty(), "{} offers nothing", spec.key);
+
+                let total = symbols.len();
+                symbols.sort_unstable();
+                symbols.dedup();
+
+                assert_eq!(symbols.len(), total, "{} repeats a symbol", spec.key);
+            }
+        }
+    }
+
     /// Every row of the form edits exactly one option, and the keys are the ones
     /// `(lambdock prefs)` answers to.
     #[test]

@@ -554,6 +554,29 @@ mod tests {
     }
 
     #[test]
+    fn a_swell_grows_more_of_the_row_than_a_fisheye_and_a_spotlight_least() {
+        // The point of three styles is that they look different: over a row of
+        // nine icons 52 px apart, the total growth they ask for is ordered, and
+        // the spotlight's is one icon wide whatever the bell reaches.
+        let total = |style: HoverStyle| -> f64 {
+            (0..9)
+                .map(|index| scale_at(f64::from((index - 4) * 52), style) - 1.0)
+                .sum()
+        };
+
+        let (spotlight, fisheye, swell) = (
+            total(HoverStyle::Spotlight),
+            total(HoverStyle::Fisheye),
+            total(HoverStyle::Swell),
+        );
+
+        assert!(spotlight > 0.0);
+        assert!(spotlight < fisheye, "{spotlight} !< {fisheye}");
+        assert!(fisheye < swell, "{fisheye} !< {swell}");
+        assert_eq!(scale_at(52.0, HoverStyle::Spotlight), 1.0);
+    }
+
+    #[test]
     fn every_style_eases_down_with_distance() {
         for style in MAGNIFYING {
             let mut previous = scale_at(0.0, style);

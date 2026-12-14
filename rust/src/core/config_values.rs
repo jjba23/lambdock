@@ -752,4 +752,16 @@ mod tests {
             HoverStyle::Fisheye
         );
     }
+
+    #[test]
+    fn the_default_style_is_the_fisheye_both_ways() {
+        // The name a dock with no setting reports and the value it falls back to
+        // have to be the same one, or an unconfigured dock would answer with a
+        // style it does not draw.
+        assert_eq!(HoverStyle::default(), HoverStyle::Fisheye);
+        assert_eq!(
+            lambdock_hover_style_from_name(Some(HOVER_STYLE_DEFAULT_NAME)),
+            HoverStyle::default()
+        );
+    }
 }

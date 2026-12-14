@@ -319,4 +319,53 @@ mod tests {
             compute(48, 12, shelf, 1920, 1080, false)
         );
     }
+
+    /// The reserved room is the worst case of the *styles*, not of the fisheye: a
+    /// style only changes the curve, so none of them may spread the row further
+    /// than the surface already accounts for.  Eight icons, the default gap, and
+    /// the pointer swept across the whole row.
+    #[test]
+    fn every_hover_style_stays_inside_the_reserved_room() {
+        use crate::core::dock_motion::{lambdock_hover_scale, HoverStyle};
+
+        const ICON: c_int = 48;
+        const GAP: c_int = 4;
+        const ITEMS: c_int = 8;
+
+        let dims = compute(ICON, CAPSULE_PADDING_PX, flat_shelf(), 1920, 1080, true);
+        assert!(dims.hover_headroom_px > 0);
+
+        let width = |style: HoverStyle, pointer: f64| -> c_int {
+            (0..ITEMS)
+                .map(|index| {
+                                        let centre = f64::from(index * (ICON + GAP)) + f64::from(ICON) / 2.0;
+                                        let scale = lambdock_hover_scale(
+                                            pointer - centre,
+                                            FISHEYE_RADIUS_PX,
+                                            FISHEYE_MAX_SCALE,
+                                            style,
+                                        );
+                    
+                                        (f64::from(ICON) * scale).round() as c_int
+                                    })
+                                    .sum()
+                            };
+                    
+                            let resting = ICON * ITEMS;
+                            let room = 2 * dims.hover_headroom_px;
+                    
+                            for style in [HoverStyle::Fisheye, HoverStyle::Spotlight, HoverStyle::Swell] {
+            let mut pointer = 0.0;
+            while pointer <= f64::from(resting) {
+                let spread = width(style, pointer) - resting;
+
+                assert!(spread <= room, "{style:?} at {pointer}: {spread} > {room}");
+                // No style draws an icon smaller than it rests, so the row never
+                // needs room it did not ask for.
+                assert!(spread >= 0, "{style:?} at {pointer}: {spread}");
+
+                pointer += 4.0;
+            }
+        }
+    }
 }
